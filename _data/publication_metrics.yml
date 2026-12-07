@@ -1,6 +1,6 @@
 _meta:
-  updated_at: "2026-11-30"
-  updated_label: "Nov 30, 2026"
+  updated_at: "2026-12-07"
+  updated_label: "Dec 7, 2026"
 model_validation_protocols:
   citations: 1
   display: "1"
@@ -9,11 +9,11 @@ model_validation_protocols:
   updated_at: "2026-11-16"
   openalex_id: "https://openalex.org/W7204087051"
 nrdd_ai_discovery_review:
-  citations: 53
-  display: "53"
+  citations: 60
+  display: "60"
   source: "OpenAlex"
   source_url: "https://openalex.org/W7201884562"
-  updated_at: "2026-11-30"
+  updated_at: "2026-12-07"
   openalex_id: "https://openalex.org/W7201884562"
 vsa_explainer:
   citations: 1
@@ -51,11 +51,11 @@ adme_ml_chapter:
   updated_at: "2026-10-05"
   openalex_id: "https://openalex.org/W4414436996"
 oasis_consortium:
-  citations: 22
-  display: "22"
+  citations: 23
+  display: "23"
   source: "OpenAlex"
   source_url: "https://openalex.org/W4414369905"
-  updated_at: "2026-11-16"
+  updated_at: "2026-12-07"
   openalex_id: "https://openalex.org/W4414369905"
 medchem_map_dl:
   citations: 0
@@ -79,11 +79,11 @@ step_forward_cv:
   updated_at: "2026-10-05"
   openalex_id: "https://openalex.org/W4400311053"
 ai_agents_drug_discovery:
-  citations: 49
-  display: "49"
+  citations: 56
+  display: "56"
   source: "OpenAlex"
   source_url: "https://openalex.org/W7140173398"
-  updated_at: "2026-11-30"
+  updated_at: "2026-12-07"
   openalex_id: "https://openalex.org/W7140173398"
 transfer_learning_eskape:
   citations: 9
@@ -107,25 +107,25 @@ Progress_image_profiling:
   updated_at: "2026-11-16"
   openalex_id: "https://openalex.org/W7141130446"
 ML_toxicity_pillars:
-  citations: 188
-  display: "188"
+  citations: 193
+  display: "193"
   source: "OpenAlex"
   source_url: "https://openalex.org/W4410038804"
-  updated_at: "2026-11-23"
+  updated_at: "2026-12-07"
   openalex_id: "https://openalex.org/W4410038804"
 small_molecule_bioactivity:
-  citations: 14
-  display: "14"
+  citations: 16
+  display: "16"
   source: "OpenAlex"
   source_url: "https://openalex.org/W7128159852"
-  updated_at: "2026-11-23"
+  updated_at: "2026-12-07"
   openalex_id: "https://openalex.org/W7128159852"
 cell_painting_hepatocytes:
-  citations: 26
-  display: "26"
+  citations: 27
+  display: "27"
   source: "OpenAlex"
   source_url: "https://openalex.org/W7141005427"
-  updated_at: "2026-11-30"
+  updated_at: "2026-12-07"
   openalex_id: "https://openalex.org/W7141005427"
 Advice:
   citations: 3
@@ -156,11 +156,11 @@ mitochondrial_toxicity_detection:
   updated_at: "2026-10-05"
   openalex_id: "https://openalex.org/W4292738946"
 cytotoxicity_prediction:
-  citations: 64
-  display: "64"
+  citations: 65
+  display: "65"
   source: "OpenAlex"
   source_url: "https://openalex.org/W3128205954"
-  updated_at: "2026-11-30"
+  updated_at: "2026-12-07"
   openalex_id: "https://openalex.org/W3128205954"
 AI_in_biology:
   citations: 20
@@ -198,18 +198,18 @@ generative_modeling_potency:
   updated_at: "2026-10-05"
   openalex_id: "https://openalex.org/W4391130256"
 liver_injury_early_detection:
-  citations: 67
-  display: "67"
+  citations: 68
+  display: "68"
   source: "OpenAlex"
   source_url: "https://openalex.org/W4400446175"
-  updated_at: "2026-11-30"
+  updated_at: "2026-12-07"
   openalex_id: "https://openalex.org/W4400446175"
 PKSmart:
-  citations: 22
-  display: "22"
+  citations: 26
+  display: "26"
   source: "OpenAlex"
   source_url: "https://openalex.org/W4414555054"
-  updated_at: "2026-11-16"
+  updated_at: "2026-12-07"
   openalex_id: "https://openalex.org/W4414555054"
 CNS_sideeffect:
   citations: 3
