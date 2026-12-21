@@ -3,16 +3,16 @@ publications:
   display: "31"
   label: "Publications"
 citations:
-  value: 1298
-  display: "1,298"
+  value: 1342
+  display: "1,342"
   label: "Citations"
   source: "OpenAlex"
   source_url: "https://openalex.org/A5036932232"
-  updated_at: "2026-12-07"
+  updated_at: "2026-12-21"
 github_stars:
-  value: 154
-  display: "154"
+  value: 153
+  display: "153"
   label: "GitHub stars"
   source: "GitHub"
-updated_at: "2026-12-15"
-updated_label: "Dec 15, 2026"
+updated_at: "2026-12-21"
+updated_label: "Dec 21, 2026"
