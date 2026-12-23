@@ -63,6 +63,13 @@ strong { font-weight: 650; }
 .site-header nav > a[aria-current]:not(:has(.z-10)) { background: #e8eef0; }
 .nav-glow { position: absolute; inset: 0; background: #e8eef0; border-radius: 999px; }
 .site-footer { margin-top: 40px; padding-bottom: 28px; font-size: 0.8125rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; }
+/* the cities I have lived in, standing on the line above the copyright */
+.skyline { flex: 0 0 100%; display: flex; margin-bottom: 8px; border-bottom: 1px solid #bcc6cc; }
+.skyline svg { display: block; width: 54.86%; height: auto; overflow: visible; }
+.skyline svg + svg { width: 45.14%; }
+.skyline path { fill: #e6ebee; stroke: #bcc6cc; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.skyline .o { fill: #fff; }
+.skyline .l { fill: none; }
 .site-footer a { color: inherit; }
 .site-footer p { margin: 0; }
 .links { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
@@ -398,6 +405,7 @@ a.tile:hover { text-decoration: none; transform: translateY(-3px); }
   .palette { margin-top: 12px; }
   .palette input { font-size: 1rem; }
   .closer-in { grid-template-columns: minmax(0, 1fr); }
+  .skyline { display: block; border: 0; } .skyline svg, .skyline svg + svg { width: 100%; border-bottom: 1px solid #bcc6cc; } .skyline svg + svg { margin-top: 14px; } .skyline path { stroke-width: 0.8px; }
   .globe-caption span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

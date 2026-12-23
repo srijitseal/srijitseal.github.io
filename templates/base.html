@@ -49,8 +49,8 @@
 {% block main %}{% endblock %}
 </main>
 <footer class="site-footer wide">
+  {% if page.id != 'linkedin' %}{% include 'partials/skyline.html' %}{% endif %}
   <p>© {{ site.year }} {{ site.name }}</p>
-  {% if cells %}<p><a href="{{ href('cells/') }}">Cell images and game</a></p>{% endif %}
 </footer>
 <dialog class="palette" id="palette" aria-label="Search the site">
   <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-label="Search papers, talks, posts and pages" placeholder="Search papers, talks, posts and pages" autocomplete="off" spellcheck="false">
