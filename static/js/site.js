@@ -196,6 +196,28 @@
     });
   }
 
+  // The skyline: point at a landmark, or tap it, to see what it is and which city it is in.
+  var skyline = document.querySelector(".skyline");
+  if (skyline) {
+    var label = skyline.querySelector(".skyline-label"), current = null;
+    var name = function (mark) {
+      if (mark === current) return;
+      if (current) current.classList.remove("on");
+      current = mark; label.hidden = !mark;
+      if (!mark) return;
+      mark.classList.add("on");
+      var strong = document.createElement("strong"); strong.textContent = mark.dataset.name;
+      label.replaceChildren(strong, mark.dataset.city);
+      var area = skyline.getBoundingClientRect(), box = mark.querySelector(".hit").getBoundingClientRect();
+      var x = box.left - area.left + (box.width - label.offsetWidth) / 2;
+      label.style.left = Math.max(0, Math.min(area.width - label.offsetWidth, x)) + "px";
+      label.style.top = box.top - area.top - label.offsetHeight - 6 + "px";
+    };
+    skyline.addEventListener("pointerover", function (event) { name(event.target.closest("g")); });
+    skyline.addEventListener("pointerleave", function (event) { if (event.pointerType !== "touch") name(null); });
+    document.addEventListener("pointerdown", function (event) { if (!skyline.contains(event.target)) name(null); });
+  }
+
   // A link to something inside a folded or shortened part opens that part first.
   function reveal() {
     var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
