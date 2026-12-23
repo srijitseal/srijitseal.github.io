@@ -65,8 +65,8 @@ strong { font-weight: 650; }
 .site-footer { margin-top: 40px; padding-bottom: 28px; font-size: 0.8125rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; }
 /* the cities I have lived in, standing on the line above the copyright */
 .skyline { position: relative; flex: 0 0 100%; display: flex; margin-bottom: 8px; border-bottom: 1px solid #bcc6cc; }
-.skyline svg { display: block; width: 57.76%; height: auto; overflow: visible; }
-.skyline svg + svg { width: 42.24%; }
+.skyline svg { display: block; width: 57.12%; height: auto; overflow: visible; }
+.skyline svg + svg { width: 42.88%; }
 .skyline path { fill: #e6ebee; stroke: #bcc6cc; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 .skyline .o { fill: #fff; }
 .skyline .l { fill: none; }
