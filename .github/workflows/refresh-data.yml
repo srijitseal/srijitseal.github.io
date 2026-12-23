@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Test citation retention
         run: python3 -m unittest discover -s scripts -p 'test_update_live_stats.py'
