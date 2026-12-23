@@ -1,0 +1,99 @@
+(function () {
+  "use strict";
+
+  const number = new Intl.NumberFormat("en-US");
+  document.querySelectorAll("[data-count]").forEach((element) => {
+    const value = element.dataset.count;
+    if (/^\d+$/.test(value)) element.textContent = number.format(Number(value));
+  });
+
+  const form = document.getElementById("post-filters");
+  const tbody = document.getElementById("post-rows");
+  if (!form || !tbody) return;
+  const rows = Array.from(tbody.rows);
+  const search = document.getElementById("post-search");
+  const topic = document.getElementById("post-topic");
+  const empty = document.getElementById("empty-results");
+  const sortButtons = Array.from(document.querySelectorAll("[data-sort]"));
+  let sortBy = "reactions";
+  let direction = "descending";
+
+  function normalize(value) {
+    return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  function applyURL() {
+    const params = new URLSearchParams(location.search);
+    search.value = params.get("q") || "";
+    topic.value = params.get("topic") || "";
+    if (!topic.value) topic.value = "";
+    sortBy = ["reactions", "date"].includes(params.get("sort")) ? params.get("sort") : "reactions";
+    direction = params.get("direction") === "ascending" ? "ascending" : "descending";
+  }
+
+  function updateURL() {
+    const url = new URL(location.href);
+    url.searchParams.delete("year");
+    const values = { q: search.value.trim(), topic: topic.value,
+      sort: sortBy === "reactions" ? "" : sortBy,
+      direction: direction === "descending" ? "" : direction };
+    Object.entries(values).forEach(([key, value]) => {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    });
+    history.replaceState(null, "", url);
+  }
+
+  function compare(a, b) {
+    const left = a.dataset[sortBy];
+    const right = b.dataset[sortBy];
+    // Missing counts remain unknown and sort last in either direction.
+    if (!left && right) return 1;
+    if (left && !right) return -1;
+    const diff = sortBy === "date" ? left.localeCompare(right) : Number(left) - Number(right);
+    return (direction === "descending" ? -diff : diff) || b.dataset.date.localeCompare(a.dataset.date);
+  }
+
+  function render() {
+    const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    const filtered = rows.filter((row) => {
+      const text = normalize(row.querySelector(".post-description").textContent);
+      return terms.every((term) => text.includes(term)) &&
+        (!topic.value || row.dataset.topic === topic.value);
+    }).sort(compare);
+    rows.forEach((row) => { row.hidden = true; });
+        filtered.forEach((row) => {
+      row.hidden = false;
+      tbody.appendChild(row);
+    });
+    empty.hidden = filtered.length > 0;
+    sortButtons.forEach((button) => {
+      const active = button.dataset.sort === sortBy;
+      button.closest("th").setAttribute("aria-sort", active ? direction : "none");
+      button.querySelector("i").className = `fas ${active ? (direction === "ascending" ? "fa-sort-up" : "fa-sort-down") : "fa-sort"}`;
+    });
+    updateURL();
+  }
+
+  form.hidden = false;
+  form.addEventListener("submit", (event) => event.preventDefault());
+  search.addEventListener("input", render);
+  topic.addEventListener("change", render);
+  sortButtons.forEach((button) => {
+    button.disabled = false;
+    button.addEventListener("click", () => {
+      direction = sortBy === button.dataset.sort && direction === "descending" ? "ascending" : "descending";
+      sortBy = button.dataset.sort;
+      render();
+    });
+  });
+  document.getElementById("reset-filters").addEventListener("click", () => {
+    search.value = "";
+    topic.value = "";
+    render();
+    search.focus();
+  });
+  window.addEventListener("popstate", () => { applyURL(); render(); });
+  applyURL();
+  render();
+})();

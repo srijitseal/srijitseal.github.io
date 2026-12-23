@@ -1,0 +1,29 @@
+# Coordinates of the places in the talk and poster lists, for the map in the highlights.
+# "match" is the text looked for in the location of a talk. Add a line for a new city.
+- {name: San Antonio, match: [San Antonio], at: [29.42, -98.49]}
+- {name: Chicago, match: [Chicago], at: [41.88, -87.63]}
+- {name: Philadelphia, match: [Philadelphia], at: [39.95, -75.17]}
+- {name: "Boston and Cambridge, MA", match: [Boston, "Cambridge, MA"], at: [42.36, -71.06]}
+- {name: "Newark, Delaware", match: ["Newark, DE"], at: [39.68, -75.75]}
+- {name: San Diego, match: [San Diego], at: [32.72, -117.16]}
+- {name: "Cambridge, UK", match: ["Cambridge, UK"], at: [52.20, 0.12]}
+- {name: Atlanta, match: [Atlanta], at: [33.75, -84.39]}
+- {name: "Durham and Research Triangle Park", match: [Durham, Research Triangle], at: [35.95, -78.88]}
+- {name: Baltimore, match: [Baltimore], at: [39.29, -76.61]}
+- {name: "Union, New Jersey", match: ["Union, NJ"], at: [40.70, -74.26]}
+- {name: "Washington, DC", match: ["Washington, DC"], at: [38.91, -77.04]}
+- {name: Orlando, match: [Orlando], at: [28.54, -81.38]}
+- {name: Nashville, match: [Nashville], at: [36.16, -86.78]}
+- {name: Salt Lake City, match: [Salt Lake City], at: [40.76, -111.89]}
+- {name: Minneapolis, match: [Minneapolis], at: [44.98, -93.27]}
+- {name: Madison, match: [Madison], at: [43.07, -89.40]}
+- {name: London, match: ["London, UK"], at: [51.51, -0.13]}
+- {name: Newcastle, match: [Newcastle], at: [54.98, -1.61]}
+- {name: Dublin, match: [Dublin], at: [53.35, -6.26]}
+- {name: Leuven, match: [Leuven], at: [50.88, 4.70]}
+- {name: Noordwijkerhout, match: [Noordwijkerhout], at: [52.26, 4.49]}
+- {name: Vienna, match: [Vienna], at: [48.21, 16.37]}
+- {name: Bengaluru, match: [Bengaluru, Institute of Bioinformatics], at: [12.97, 77.59]}
+- {name: Kharagpur, match: [Kharagpur], at: [22.35, 87.23]}
+- {name: Dhanbad, match: [Dhanbad], at: [23.80, 86.43]}
+- {name: Kolkata, match: [Jadavpur, Bose Institute], at: [22.57, 88.36]}

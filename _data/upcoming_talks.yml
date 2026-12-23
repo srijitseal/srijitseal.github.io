@@ -1,9 +1,58 @@
-# Srijit Seal | Talks and conference engagements
+# Srijit Seal | Invited talks, courses and panels.
+# Taken from the CV at https://srijitseal.com/CV and kept in the same order.
 # Display month/year; use ISO end_date for automatic archival after each event.
+# When the CV gives only a year, date is the year and sort_month sets its place in the list.
+# Posters and the India talk series are in _data/talks_more.yml.
 
+- id: aspet-2027-translation
+  title: "Measuring What Matters: Improving Translation Through Richer Biological Data"
+  venue: ASPET Annual Meeting
+  date: May 2027
+  location: Atlanta, GA, US
+
+- id: sot-2027-risk-assessment
+  title: "AI Applications in Chemical Risk Assessment and Safety Science: Toward Predictive, Scalable, and Reduced Animal Testing Approaches"
+  venue: SOT 66th Annual Meeting
+  date: March 2027
+  location: San Antonio, TX, US
+
+- id: sot-2027-agents-ce
+  title: "AI Agents for Integrated Toxicological Assessment: From Concept to Practice"
+  venue: SOT 66th Annual Meeting Continuing Education (CE) Course
+  date: March 2027
+  speaker_affiliation: "CE Course Chair, Human Chemical Company"
+  location: San Antonio, TX, US
+
+- id: fda-ptcc-2027-agents
+  title: "AI Agents in Drug Discovery and Development: Case Studies in Preclinical Safety Assessments with Human Chemical"
+  venue: US FDA PTCC Computational Toxicology Subcommittee Seminar
+  date: January 2027
+  location: Virtual
+
+- id: biosolveit-2026-drugspace
+  title: "Using AI Agents for Drug Discovery"
+  venue: BioSolveIT DrugSpace Symposium
+  date: December 2026
+  end_date: "2026-12-09"
+  website: "https://www.biosolveit.de/2026/10/06/drugspace-2026-path-to-digital-chemistry/"
+  location: Virtual
+
+- id: opentox-2026-ich-m7
+  title: "Assessing Mutagenic Impurities for ICH M7 with AI Agents to Support (Q)SAR and Expert Review"
+  venue: OpenTox Virtual Conference
+  date: November 2026
+  location: Virtual
+
+- id: act-2026-qsar-ce
+  title: "Quantitative Structure–Activity Relationship (QSAR) Demystified: Foundations, Best Practices, Regulatory Use, and Practical Applications"
+  venue: ACT 2026 Continuing Education (CE) Course
+  date: November 2026
+  end_date: "2026-11-18"
+  location: San Antonio, TX, US
+  website: "https://www.actox.org/am/am2026/"
 
 - id: act-2026-ai-workflows-ce
-  title: "From Predictive Models to Collaborative Intelligence: The Role of Agentic AI in the Future of Toxicology (CE2)"
+  title: "Synthesizing Experimental and In Silico Results for Hypothesis Generation: From Predictive Models to Collaborative Intelligence—The Role of Agentic AI in the Future of Toxicology"
   venue: ACT 2026 Continuing Education (CE) Course
   date: November 2026
   end_date: "2026-11-18"
@@ -16,29 +65,42 @@
   website: "https://actam2026.eventscribe.net/fsPopup.asp?PresentationID=1795183&mode=sessionInfo"
 
 - id: act-2026-ai-professional-judgment
-  title: "Maintaining Professional Judgment in AI-Driven Toxicology"
+  title: "AI Agents, Omics Datasets, and the Role of Professional Judgment"
   venue: ACT 2026 Scientific Session
   date: November 2026
   end_date: "2026-11-18"
   location: San Antonio, TX, US
   website: "https://www.actox.org/am/am2026/"
 
+- id: ncac-sot-2026-ai-toxicology
+  title: "AI-Enabled Toxicology: From Computational Prediction to Reliable Risk Assessment"
+  venue: NCAC-SOT Fall 2026 Virtual Symposium
+  date: November 2026
+  location: Virtual
+
 - id: ascct-2026-ai-ml-toxicology
-  title: "AI/ML for Toxicology"
-  venue: ASCCT 2026 Annual Meeting
+  title: "AI, Models, and Agents in Drug Discovery: What It Is, Where We Stand, and the Path Forward"
+  venue: ASCCT 15th Annual Meeting
   date: October 2026
   end_date: "2026-10-29"
   location: Durham Convention Center, Durham, NC, US
   website: "https://www.ascctox.org/annual-meeting"
 
+- id: cdc-atsdr-2026-hazard-assessment
+  title: "Human Chemical: Agentic AI for Chemical Hazard Assessment and Public Health Research"
+  venue: ATSDR/NCEH Center-Wide Webinar, Centers for Disease Control and Prevention
+  date: October 2026
+  location: Virtual
+
 - id: discovery-on-target-2026-ai-ml
-  title: "Agentic AI for Target Safety Assessment Enable Modality-Agnostic Framework for Early Discovery Decision-Making"
+  title: "Agentic AI for Target Safety Assessment: Enabling a Modality-Agnostic Framework for Early Discovery Decision-Making"
   venue: Discovery on Target 2026
   date: September 2026
   end_date: "2026-10-01"
   session_date: "2026-09-30"
   session_time: "11:50"
   session_timezone: EDT
+  track: "Innovative Discovery Technologies"
   speaker_affiliation: "Visiting Researcher, Uppsala University"
   location: Boston, MA, US
   website: "https://www.discoveryontarget.com/"
@@ -56,8 +118,8 @@
   website: "https://www.terrapinn.com/conference/biotechxusa/programme.stm"
 
 - id: biotechx-2026-ai-tox
-  title: "Invite Only: Building the Future of AI & Data Strategy in Life Sciences"
-  venue: BioTechX USA 2026
+  title: "Building the Future of AI & Data Strategy in Life Sciences"
+  venue: BioTechX USA 2026 Roundtable
   date: September 2026
   end_date: "2026-09-30"
   session_date: "2026-09-29"
@@ -85,8 +147,24 @@
   location: Chicago, IL, US
   website: "https://www.acs.org/events/fall.html"
 
+- id: acs-fall-2026-multi-agent
+  title: "Multi-agent AI integration leads to interpretable risk assessment: Metabolic attenuation of structural hazards"
+  venue: ACS Fall 2026
+  date: August 2026
+  end_date: "2026-08-27"
+  status: Completed
+  location: Chicago, IL, US
+  website: "https://www.acs.org/events/fall.html"
+
+- id: sot-rass-2026-award-webinar
+  title: "Machine Learning for Toxicity Prediction Using Chemical Structures: Pillars for Success in the Real World"
+  venue: SOT Regulatory and Safety Evaluation Specialty Section Award Winners Webinar
+  date: June 2026
+  status: Completed
+  location: Virtual
+
 - id: pcrm-summer-immersion-2026-ai-ml
-  title: "AI/ML for Chemical Data Decision-Making"
+  title: "AI Agents in Biology"
   venue: 2026 Summer Immersion on Innovative Approaches in Science
   date: June 2026
   end_date: "2026-06-17"
@@ -95,56 +173,89 @@
   website: "https://www.pcrm.org/ethical-science/summer-immersion"
 
 - id: gta-2026-ai-genetic-tox
-  title: "Integrating AI into Genetic Toxicology Workflows"
-  venue: Genetic Toxicology Association (GTA) CE Course
+  title: "AI in Genetox"
+  venue: Genetic Toxicology Association Annual Meeting
   date: May 2026
   status: Completed
+  speaker_affiliation: Session Chair
   location: Newark, DE, US
   website: "https://gta-us.org"
-  
+
+- id: sot-2026-nams-ce
+  title: "Using AI with New Approach Methodologies"
+  venue: SOT 2026 Continuing Education (CE) Course
+  date: March 2026
+  status: Completed
+  location: San Diego, CA, US
+  website: "https://www.toxicology.org/events/am/am2026"
+
+- id: sot-2026-drug-safety
+  title: "AI in Drug Safety Prediction"
+  venue: SOT 65th Annual Meeting
+  date: March 2026
+  status: Completed
+  location: San Diego, CA, US
+  website: "https://www.toxicology.org/events/am/am2026"
+
 - id: drug-discovery-online-2026-ai
   title: "AI in the Drug Discovery Lifecycle"
   venue: Drug Discovery Online Virtual Panel
   date: March 2026
+  status: Completed
   location: Online
   website: "https://www.drugdiscoveryonline.com"
-  
-- id: sot-2026-omics-ce
-  title: "Pitfalls in Prediction: How Not to Use Omics Data for Toxicity Forecasting"
-  venue: SOT 2026 Continuing Education (CE) Course
-  date: March 2026
-  location: San Diego, CA, US
-  website: "https://www.toxicology.org/events/am/am2026"
-  
+
 - id: bps-bts-2026-ml-tox
-  title: "The Five Pillars of Success: Machine Learning for Toxicity Prediction"
-  venue: British Pharmacological Society & British Toxicology Society Joint Webinar
+  title: "Using AI/ML for Toxicity Prediction"
+  venue: "British Pharmacological Society Webinar: AI-Driven Innovation for Smarter and Safer Drug Development"
   date: January 2026
-  location: Online (UK)
-  website: "https://www.bps.ac.uk/events-landing"
   status: Completed
-  
-- id: ascct-2025-ce-course
-  title: "AI/ML in Toxicology"
-  venue: ASCCT 2025 CE Course
-  date: October 2025
-  location: Washington, DC, US
-  venue_url: "https://www.ascctox.org/"
+  location: Online, UK
+  website: "https://www.bps.ac.uk/events-landing"
+
+- id: eurotox-2026-webinar
+  title: "Using AI Agents for Chemical Risk Assessment"
+  venue: Eurotox 2026 Complementary Online Webinar
+  date: "2026"
+  status: Completed
+  location: Online
+  sort_month: 6
+
+- id: openadmet-2026-webinar
+  title: "Making Machine Learning Successful in Drug Discovery"
+  venue: OpenADMET 2026 Webinar
+  date: "2026"
+  status: Completed
+  location: Online
+  sort_month: 4
+
+- id: maso-2025-cell-painting-liver
+  title: "Cell Painting Enables Prediction of Liver Toxicity"
+  venue: Mid-Atlantic Society of Toxicology Fall Meeting
+  date: November 2025
+  location: Union, NJ, US
 
 - id: fsa-ai-ml-2025
   title: "Machine Learning for Toxicity Prediction Using Chemical Structures: Pillars for Success in the Real World"
-  venue: Food Standards Agency Workshop
+  venue: Food Standards Agency Workshop on the Future of Artificial Intelligence in Risk Assessment
   date: October 2025
   location: London, UK
   venue_url: "https://cot.food.gov.uk/"
 
+- id: ascct-2025-ce-course
+  title: "AI Agents in Toxicology"
+  venue: ASCCT 2025 Continuing Education (CE) Course
+  date: October 2025
+  location: Washington, DC, US
+  venue_url: "https://www.ascctox.org/"
+
 - id: nc3rs-bts-webinar-2025
-  title: "Joint Webinar - AI Applications in Toxicology"
-  venue: National Centre for the Replacement, Refinement and Reduction of Animals in Research (NC3Rs) & British Toxicology Society (BTS) Joint Webinar
+  title: "AI Applications in Toxicology"
+  venue: NC3Rs and British Toxicology Society Joint Webinar
   date: September 2025
   location: Online
   venue_url: "https://nc3rs.org.uk/events"
-  
+
 - id: biotechx-usa-2025
   title: "Cell Painting Gallery"
   venue: BioTechX USA 2025
@@ -152,51 +263,101 @@
   location: Philadelphia, PA, US
   venue_url: "https://www.biotechx.com/usa/"
 
+- id: biotechx-usa-2025-panel
+  title: "Using bioinformatics + in silico to optimize research and development"
+  venue: BioTechX USA 2025 Panel
+  date: September 2025
+  location: Philadelphia, PA, US
+  venue_url: "https://www.biotechx.com/usa/"
+
 - id: SBP-2025
   title: "AI for Spatial Omics"
-  venue: 2nd American Spatial Biology Congress Global Engage
+  venue: 2nd American Spatial Biology Congress
   date: June 2025
   location: Philadelphia, PA, US
   venue_url: "https://global-engage.com/product/american-spatial-biology/"
-  
+
 - id: GTA-2025
-  title: "GTA Annual Meeting: The Last Mile: Opportunities to Bridge Research and Increase Impact in Human and Environmental Health Science"
-  venue: University of Delaware
+  title: "Leveraging ‘Omics Data for Next Gen Safety Assessment"
+  venue: Genetic Toxicology Association Annual Meeting
   date: May 2025
   location: Newark, DE, US
   venue_url: "https://gta-us.org/annualmeeting/"
 
+- id: cams-webinar-2025
+  title: "Machine Learning Approaches for Toxicity Prediction"
+  venue: Cambridge Alliance on Medicines Safety (CAMS) Webinar
+  date: "2025"
+  location: Cambridge, UK
+  sort_month: 9
+
 - id: SOT-2025
-  title: "Using Generative AI to 'Turn' Safe but Inactive Molecules into Effective Ligands"
-  venue:  Society of Toxicology (SOT)
+  title: "Using Generative AI to “Turn” Safe but Inactive Molecules into Effective Ligands"
+  venue: SOT 64th Annual Meeting
   date: March 2025
-  location: Orlando, Florida, US
+  location: Orlando, FL, US
   venue_url: "https://www.toxicology.org/events/am/AM2025"
-  
+
 - id: ascctox-2024
-  title: "Pharmacokinetic Parameters and Cell Morphology Data for Predicting Toxicity"
-  venue: American Society for Cellular and Computational Toxicology (ASCCT) 
+  title: "Pharmacokinetic Parameters and Cell Morphology Data for Predicting Toxicity Using Machine Learning"
+  venue: ASCCT 13th Annual Meeting Continuing Education (CE) Course
   date: October 2024
-  location: Research Triangle Park, North Carolina , US
+  location: Research Triangle Park, NC, US
   venue_url: "https://www.ascctox.org/annual-meeting"
-  
+
 - id: chicago-2024
   title: "An Introduction to Machine Learning and Chemoinformatics"
-  venue: The University of Chicago Data Science Institute 
+  venue: The University of Chicago Data Science Institute
   date: July 2024
-  location: Chicago, US
+  location: Chicago, IL, US
   venue_url: "https://datascience.uchicago.edu/events/aiscience-summer-school-2024/"
-  
+
 - id: discotox-2024
-  title: "How NOT to Lie with Machine Learning Models when Predicting Small-molecule Toxicity?"
-  venue: British Toxicology Society (BTS) Discovery Toxicology 2024 
+  title: "How NOT to Lie with Machine Learning Models when Predicting Small-Molecule Toxicity?"
+  venue: British Toxicology Society Discovery Toxicology 2024
   date: June 2024
-  location:  AstraZeneca, Cambridge, UK
+  location: AstraZeneca, Cambridge, UK
   venue_url: "https://www.eventbrite.co.uk/e/disco-at-the-disc-bts-discovery-toxicology-2024-tickets-806294256827"
-  
+
 - id: odec-2024
   title: "Machine Learning in Drug Discovery: How Not to Lie with Computational Models?"
-  venue: ODSC East Conference 2024 
+  venue: ODSC East Conference 2024
   date: April 2024
-  location:  Cambridge, US
+  location: Cambridge, MA, US
   venue_url: "https://odsc.com/boston/"
+
+- id: slas-2024-moltoxnet
+  title: "MolToxNet: A Realistic Benchmark Dataset for Machine Learning in Drug Discovery"
+  venue: SLAS 2024 Conference and Exhibition, flash talk
+  date: February 2024
+  location: Boston, MA, US
+
+- id: bts-mdt-workshop-2022
+  title: "Hands-On Modeling of Safety Data for Non-Experts"
+  venue: British Toxicology Society in Silico and MDT Workshop
+  date: November 2022
+  location: UK
+
+- id: aidd-leuven-2022
+  title: "The Applications of Machine Learning in Drug Discovery"
+  venue: AIDD Research Workshops, KU Leuven
+  date: October 2022
+  location: Leuven, Belgium
+
+- id: lennard-jones-2022
+  title: "Machine Learning in Drug Discovery: Application to Cell Painting Data"
+  venue: Lennard-Jones Centre, University of Cambridge, flash talk
+  date: July 2022
+  location: Cambridge, UK
+
+- id: slas-europe-2022
+  title: "Applications of Cell Painting in Drug Safety Prediction"
+  venue: SLAS Europe 2022 Conference and Exhibition
+  date: May 2022
+  location: Dublin, Ireland
+
+- id: bts-congress-2022
+  title: "Using Cell Morphology and Chemical Structure to Improve Prediction of Mitochondrial Toxicity"
+  venue: British Toxicology Society Congress, flash talk
+  date: April 2022
+  location: Newcastle, UK

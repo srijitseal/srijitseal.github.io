@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m with context %}
+{% block head %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "Person", "name": site.name, "url": site.url + "/",
+  "email": "mailto:" ~ site.email, "image": site.url ~ "/" ~ site.profile.portrait,
+  "jobTitle": "Principal Scientist in Agentic AI", "description": site.bio_plain,
+  "worksFor": {"@type": "Organization", "name": "Human Chemical Company"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Cambridge"},
+  "knowsAbout": site.profile.interests,
+  "sameAs": ["https://scholar.google.com/citations?user=" ~ site.config.google_scholar, "https://github.com/" ~ site.config.github_username, site.config.linkedin_url]
+} | tojson_script }}</script>
+{% endblock %}
+
+{% macro fold(title) %}<details class="fold"><summary>{{ title }}</summary><div class="fold-in">{{ caller() }}</div></details>{% endmacro %}
+
+{% block main %}
+<section class="first wide" aria-labelledby="name">
+  <h1 id="name" data-ui="name">{{ site.name }}</h1>
+  <div class="slab">
+    {{ m.img(site.profile.portrait, site.profile.portrait_alt, "(min-width: 900px) 400px, 50vw", "face", lazy=false) }}
+    {% if cells %}<div class="globe" data-ui="globe" aria-label="Real microscope images of cells"><img src="{{ asset(cells.hero.images.thumb) }}" width="540" height="540" alt="Human {{ cells.dataset.cell_line }} cells stained with Cell Painting dyes."></div>{% endif %}
+  </div>
+  <div class="intro">
+    {% for paragraph in site.bio %}<p>{{ paragraph }}</p>{% endfor %}
+    <ul class="links">
+      <li><a class="button" href="{{ site.profile.meeting_url }}">Book a meeting</a></li>
+      <li><a href="mailto:{{ site.email }}">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user={{ site.config.google_scholar }}" rel="noopener">Scholar</a></li>
+      <li><a href="https://github.com/{{ site.config.github_username }}" rel="noopener">GitHub</a></li>
+      <li><a href="{{ site.config.linkedin_url }}" rel="noopener">LinkedIn</a></li>
+      <li><a href="{{ href('digital_cv') }}">CV</a></li>
+    </ul>
+  </div>
+  <div class="picks" id="work">
+    <h2>Selected papers</h2>
+    <ul>{% for pub in site.featured %}<li{{ m.fig(pub) }}><a href="{{ pub.url }}" rel="noopener">{{ pub.title }}</a><span>{{ pub.venue }}</span></li>{% endfor %}</ul>
+  </div>
+</section>
+
+{# -------------------------------------------------------------- highlights #}
+{% set next = site.talks | selectattr("status", "equalto", "upcoming") | list | last %}
+{% set latest = site.news[0] %}
+<section class="wide highlights" id="highlights" aria-labelledby="t-high">
+  <h2 id="t-high">Highlights</h2>
+  <div class="bento">
+    {% if cells %}
+    <div class="tile dark t-paint" id="paint">
+      <img src="{{ asset(cells.fields[3].images.thumb) }}" alt="Human cells under a fluorescence microscope, shown in grey." loading="lazy" decoding="async">
+      <canvas aria-hidden="true"></canvas>
+      <div class="tile-text"><h3>Paint the cells</h3><p>Cell Painting uses six dyes in five channels to show the parts of a cell. Move across the picture to add them.</p></div>
+      <div class="brushes js-only" role="group" aria-label="Stain to paint with">{% for c in cells.channels %}<button type="button" data-brush="{{ loop.index0 }}" aria-pressed="false" style="--stain: {{ c.color }}"><i></i>{{ c.label }}</button>{% endfor %}<button type="button" data-all>All</button><button type="button" data-clear>Clear</button><a href="{{ href('cells/') }}#game">Play: guess the treatment</a></div>
+    </div>
+    {% endif %}
+    <div class="tile dark t-dots" id="dots" data-points="{{ asset('static/data/jump-umap.bin') }}">
+      <canvas aria-hidden="true"></canvas>
+      <div class="tile-text"><h3><span class="big" data-dots-count>115,796</span></h3><p>compounds in the <a href="https://www.biorxiv.org/content/10.1101/2023.03.23.534023" rel="noopener">JUMP Cell Painting dataset</a>, on a 3D UMAP of their chemical structure. Similar molecules sit close together.</p>
+        <p class="ramp">Calculated logP, low <i></i> high</p></div>
+    </div>
+    <a class="tile t-small tint-1" href="{{ site.stats.citations_url }}" rel="noopener"><span class="big" data-count="{{ site.stats.citations_display }}">{{ site.stats.citations_display }}</span><p>citations of {{ site.stats.publications }} papers and chapters</p></a>
+    <a class="tile t-small tint-2" href="{{ site.publications_by_id['ML_toxicity_pillars'].url }}" rel="noopener"><span class="big">Best paper</span><p>of 2026, Regulatory and Safety Evaluation, Society of Toxicology</p></a>
+    <div class="tile dark t-map" id="map">
+      <div class="map-scroll"><canvas aria-hidden="true"></canvas></div>
+      <div class="tile-text"><h3>Where I speak</h3><p>{{ play_data.places | length }} cities since 2022, in order. Point at one to see the talks.</p></div>
+      <p class="map-note" data-map-note></p>
+    </div>
+    <div class="tile t-net" id="net">
+      <canvas aria-hidden="true"></canvas>
+      <div class="tile-text"><h3>{{ play_data.people | length }} co-authors</h3><p>Each large dot is a paper and each small one a person. Click a paper to find it below.</p></div>
+      <p class="net-note" data-net-note></p>
+    </div>
+    <div class="side">
+      {% if next %}<a class="tile t-wide tint-3" href="#talks"><small>Next talk, {{ next.date }}</small><strong>{{ next.title }}</strong><p>{{ next.venue }}</p></a>{% endif %}
+      <a class="tile t-half tint-2" href="{{ href('digital_cv') }}"><span class="big">2 wins</span><p>in the NIH Complement challenges, 2024 and 2026</p></a>
+      <a class="tile t-half scholar-tile" href="{{ href('linkedin/') }}"><span class="mark">LinkedIn <i>Scholar</i></span><span class="big">h {{ site.linkedin.indices.all.h_index }}</span><p>My posts, ranked like papers</p></a>
+      <a class="tile t-half" id="news" href="{{ href('news/') }}"><small>News, {{ latest.date }}</small><p class="clamp">{{ latest.text }}</p></a>
+      <a class="tile t-half" id="tutorials" href="{{ href('tools') }}"><span class="logos">{% for tool in site.tools.tools %}{{ m.img(tool.logo, "", "200px") }}{% endfor %}</span><p>Open tools to try</p></a>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------------ papers #}
+<section class="sec wide" id="publications" aria-labelledby="t-pubs">
+  <header><h2 id="t-pubs">Publications</h2><p>{{ site.stats.publications }} papers and chapters. {{ site.stats.citations_display }} citations on <a href="{{ site.stats.citations_url }}" rel="noopener">{{ site.stats.citations_source }}</a>, checked {{ site.stats.updated_label }}.</p></header>
+  <div>
+    <form class="pub-filters js-only" data-filters role="search">
+      <input type="search" name="q" placeholder="Search titles, authors and venues" aria-label="Search titles, authors and venues" autocomplete="off">
+      <select name="topic" aria-label="Topic"><option value="">All topics</option>{% for t in site.tags %}<option value="{{ t.id }}">{{ t.label }}</option>{% endfor %}</select>
+      <select name="year" aria-label="Year"><option value="">All years</option>{% for y in site.pub_years %}<option>{{ y }}</option>{% endfor %}</select>
+    </form>
+    <ol class="items" data-limit="7" data-noun="publications" id="pub-list">{% for pub in site.publications %}{{ m.pub_row(pub) }}{% endfor %}</ol>
+    <p class="status" data-status aria-live="polite" hidden></p>
+  </div>
+</section>
+
+{# ------------------------------------------------------------------- talks #}
+<section class="sec wide" id="talks" aria-labelledby="t-talks">
+  <header><h2 id="t-talks">Talks</h2><p>Invited talks, courses and panels.</p></header>
+  <div>
+    <ul class="items" data-limit="7" data-noun="talks">{% for talk in site.talks %}{{ m.talk_row(talk) }}{% endfor %}</ul>
+    {% call fold("Conference posters") %}<ul class="items">{% for p in site.talks_more.posters %}{{ m.row(p.date, p.title, p.venue ~ (", " ~ p.location if p.location else "") ~ (". " ~ p.award if p.award else "")) }}{% endfor %}</ul>{% endcall %}
+    {% for x in site.talks_more.series %}{% call fold(x.title ~ ", " ~ x.dates) %}<p>{{ x.places | join("; ") }}.</p>{% endcall %}{% endfor %}
+  </div>
+</section>
+
+<section class="contact wide" id="contact" aria-label="Contact">
+  <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+  <a class="button" href="{{ site.profile.meeting_url }}">Book a meeting</a>
+</section>
+
+{% if cells %}
+<dialog class="closer" id="closer" aria-labelledby="closer-title">
+  <form method="dialog"><h2 id="closer-title">Real cells, one stain at a time</h2><button aria-label="Close">Close</button></form>
+  <div class="closer-in">
+    <div class="viewer" id="lab-viewer" data-viewer data-lens data-field="{{ cells.fields[0].id }}">
+      <div class="viewer-stage"><img class="viewer-still" src="{{ asset(cells.fields[0].images.thumb) }}" width="1080" height="1080" alt="Fluorescence microscope image of {{ cells.dataset.cell_line }} cells." loading="lazy" decoding="async"><canvas class="viewer-canvas" aria-hidden="true"></canvas></div>
+    </div>
+    <div>
+      <p class="viewer-readout" data-readout-for="lab-viewer" aria-live="polite"></p>
+      <h3>Stains</h3>
+      <div class="stains" role="group" aria-label="Stains shown in the image" data-stains-for="lab-viewer" hidden>{% for c in cells.channels %}<button type="button" class="stain" data-channel="{{ c.id }}" aria-pressed="true" style="--stain: {{ c.color }}"><span class="stain-dot" aria-hidden="true"></span><span class="stain-name">{{ c.label }}</span></button>{% endfor %}</div>
+      <h3>Treatment</h3>
+      <div class="field-picker" role="group" aria-label="Treatment" data-fields-for="lab-viewer" hidden>{% for f in cells.fields %}<button type="button" class="field" data-field="{{ f.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><img src="{{ asset(f.images.thumb) }}" width="96" height="96" alt="" loading="lazy" decoding="async"><span>{{ f.compound }}</span></button>{% endfor %}</div>
+      <p class="figure-note">From the Cell Painting Gallery. Brightness is set separately for each picture, so compare shape and texture, not intensity. <a href="{{ href('cells/') }}">Sources and methods</a></p>
+    </div>
+  </div>
+</dialog>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="ui-data">{{ ui_data | tojson_script }}</script>
+{% if cell_data %}<script type="application/json" id="cell-data">{{ cell_data | tojson_script }}</script>
+<script src="{{ asset('static/js/cells.js') }}" defer></script>{% endif %}
+<script type="application/json" id="play-data">{{ play_data | tojson_script }}</script>
+<script src="{{ asset('static/js/play.js') }}" defer></script>
+{% endblock %}

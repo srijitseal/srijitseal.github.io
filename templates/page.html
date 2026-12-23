@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m with context %}
+{% macro fold(title) %}<details class="fold"><summary>{{ title }}</summary><div class="fold-in">{{ caller() }}</div></details>{% endmacro %}
+{% block main %}
+<div class="sub wide">
+  <header><h1 data-ui="name">{{ page.title }}</h1><p class="lead">{{ page.lead }}</p></header>
+  <div>
+    {% if doc.intro | trim %}<div class="prose">{{ doc.intro }}</div>{% endif %}
+    {% for x in doc.sections if x.open %}<h2>{{ x.title }}</h2><div class="prose">{{ x.html }}</div>{% endfor %}
+    <div class="folds">{% for x in doc.sections if not x.open %}{% call fold(x.title) %}<div class="prose">{{ x.html }}</div>{% endcall %}{% endfor %}</div>
+  </div>
+</div>
+{% endblock %}

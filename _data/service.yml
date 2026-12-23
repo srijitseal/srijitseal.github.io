@@ -1,5 +1,105 @@
-# Reviewer
-- id: nature-mat-intl-2023
-  role: reviewer
-  venue: Nature Machine Intelligence
-  
+# Editorial work, boards, grants and awards, from the CV at https://srijitseal.com/CV.
+
+editorial:
+  - role: Associate Editor
+    venue: Journal of Cheminformatics
+    publisher: Springer Nature
+    dates: "2026 to now"
+    url: "https://link.springer.com/journal/13321"
+  - role: Editorial Board
+    venue: Journal of Cheminformatics
+    publisher: Springer Nature
+    dates: "2026 to now"
+    url: "https://link.springer.com/journal/13321"
+  - role: Editorial Board
+    venue: Drug Discovery Online
+    dates: "2026 to now"
+    url: "https://www.drugdiscoveryonline.com"
+  - role: External Reviewer
+    venue: Convergent Research, Focused Research Organization progress review
+    dates: "2026"
+  - role: Early Career Board
+    venue: Chemical Research in Toxicology
+    publisher: ACS Publications
+    dates: "2025"
+    url: "https://pubs.acs.org/journal/crtoec"
+
+guest_editing:
+  - venue: Discover Chemistry
+    publisher: Springer Nature
+    topic: AI for chemical safety assessment, co-edited with Novartis and ATSDR/CDC
+  - venue: SLAS Discovery
+    publisher: SLAS
+    topic: Real-life case studies in AI-driven drug discovery workflows
+  - venue: Environment International
+    publisher: Elsevier
+    topic: AI and environmental science
+
+boards:
+  - role: Board of Directors
+    venue: American Society for Cellular and Computational Toxicology
+    dates: "2025 to 2027"
+    url: "https://www.ascctox.org/"
+  - role: Scientific Advisory Board
+    venue: International Foundation for Ethical Research
+    dates: "2026 to now"
+  - role: Fellow
+    venue: Cambridge Philosophical Society
+    dates: Lifetime
+  - role: Associate Fellow
+    venue: Higher Education Academy, Advance HE
+    dates: Lifetime
+  - role: Associate Member
+    venue: Royal Society of Chemistry
+    dates: "2021 to now"
+  - role: Trustee
+    venue: Clare Hall, University of Cambridge
+    dates: "2021 to 2022"
+  - role: Postgraduate representative, elected
+    venue: School of Physical Sciences and Department of Chemistry, University of Cambridge
+    dates: "2022"
+  - role: President, Graduate Student Body, elected
+    venue: Clare Hall, University of Cambridge
+    dates: "2021"
+
+grants:
+  - year: "2026"
+    title: NIH Complement-RTP (Reduction to Practice) Challenge, winner
+    detail: LIVER-COMBINE human relevant NAM platform
+    amount: $80k
+  - year: "2024"
+    title: NIH Complement-ARIE (promoting non-animal methods) Challenge, winner
+    detail: Exploring omics for liver toxicity assessment
+    amount: $50k
+  - year: "2022"
+    title: Accelerate-C2D3 Grant from Schmidt Futures, principal investigator
+    detail: Theoretical, scientific and philosophical perspectives on biological understanding and AI
+    amount: $18k
+
+awards:
+  - {year: "2026", title: "Best Paper of the Year Award, Regulatory and Safety Evaluation Specialty Section, Society of Toxicology"}
+  - {year: "2025 to 2030", title: "Endorsement for Global Talent UK, Royal Society"}
+  - {year: "2024", title: "Andersen-Clewell Trainee Award for Risk Assessment and Biological Modeling, SOT", amount: "$1.5k"}
+  - {year: "2022, 2024", title: "Tony B Award and Student Poster Award, SLAS Europe 2022 and SLAS US 2024", amount: "$2.5k"}
+  - {year: "2022, 2023", title: "Royal Society of Chemistry Researcher Development Grant, SLAS Europe 2022 and SBI2 2023", amount: "$1.25k"}
+  - {year: "2020 to 2023", title: "Honorary Allen, Meek, and Read Fund, Trinity Henry Barlow Scholarship, Jawaharlal Nehru Memorial Fund, and Cambridge International Scholarship, for PhD research", amount: "$188k"}
+  - {year: "2020 to 2022", title: "Boak Fund and Progression Fund, Clare Hall, for outstanding research", amount: "$5k"}
+  - {year: "", title: "RSC Researcher Collaborations Grant, to host Cambridge Cheminformatics Meetings in the UK and US", amount: "$6.5k"}
+  - {year: "2019", title: "BP-Clare Hall India Innovation Masters Studentship, for MPhil research", amount: "$55k"}
+  - {year: "2019", title: "Pandit Hazari Lal Prize, best academic student, St. Stephen's College"}
+  - {year: "2018", title: "Japan Student Services Organization Scholarship", amount: "$1.7k"}
+
+reviewing:
+  note: >-
+    Reviewer for Nature Machine Intelligence, Nature Cell Biology, Nature Communications,
+    Nature Chemical Biology, Environmental Science and Technology, Patterns, Journal of Cheminformatics,
+    Journal of Chemical Information and Modeling, Digital Discovery, Communications Chemistry,
+    Frontiers in Pharmacology, Communications Biology, Cell Reports Methods, Scientific Reports,
+    Computational and Structural Biotechnology Journal, iScience, Molecular Diversity,
+    Artificial Intelligence in the Life Sciences, SLAS Technology, Chemometrics and Intelligent Laboratory Systems,
+    Frontiers in Medicine, Food and Chemical Toxicology, Journal of Computer-Aided Molecular Design,
+    Toxicology Research, SLAS Discovery, ChemistrySelect, ALTEX, Discover Applied Sciences,
+    Chemical Research in Toxicology, BMJ Digital Health and AI, and npj Drug Discovery, among others.
+
+societies: >-
+  Member of the Society of Toxicology, the British Toxicology Society, and the Society for Laboratory Automation and Screening.

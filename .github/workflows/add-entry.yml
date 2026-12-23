@@ -1,0 +1,83 @@
+# Adds a news item or a talk from a form, without editing any file by hand.
+# Open the Actions tab, choose "Add an entry", press "Run workflow" and fill in the form.
+name: Add an entry
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: What to add
+        type: choice
+        options: [news, talk]
+        required: true
+      date:
+        description: 'Month and year, for example "March 2027"'
+        required: true
+      text:
+        description: "News only. One or two sentences. Links are written as [label](address)."
+        required: false
+      title:
+        description: "Talk only. The title of the talk."
+        required: false
+      venue:
+        description: "Talk only. The meeting or host."
+        required: false
+      location:
+        description: 'Talk only. For example "Boston, MA, US" or "Online".'
+        required: false
+      url:
+        description: "Talk only. Address of the meeting page."
+        required: false
+      end_date:
+        description: "Talk only. Last day of the meeting as 2027-03-14. Optional."
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  add:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Add the entry
+        # The form values are passed as environment variables, never pasted into the command.
+        env:
+          KIND: ${{ inputs.kind }}
+          ENTRY_DATE: ${{ inputs.date }}
+          ENTRY_TEXT: ${{ inputs.text }}
+          ENTRY_TITLE: ${{ inputs.title }}
+          ENTRY_VENUE: ${{ inputs.venue }}
+          ENTRY_LOCATION: ${{ inputs.location }}
+          ENTRY_URL: ${{ inputs.url }}
+          ENTRY_END_DATE: ${{ inputs.end_date }}
+        run: |
+          if [ "$KIND" = "news" ]; then
+            python3 scripts/add_entry.py news --date "$ENTRY_DATE" --text "$ENTRY_TEXT"
+          else
+            python3 scripts/add_entry.py talk --date "$ENTRY_DATE" --title "$ENTRY_TITLE" --venue "$ENTRY_VENUE" \
+              --location "$ENTRY_LOCATION" --url "$ENTRY_URL" --end-date "$ENTRY_END_DATE"
+          fi
+
+      - name: Commit the entry
+        env:
+          KIND: ${{ inputs.kind }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/news.yml _data/upcoming_talks.yml
+          git commit -m "Add a $KIND entry"
+          git push
+
+  deploy:
+    needs: add
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

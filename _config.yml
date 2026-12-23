@@ -20,18 +20,15 @@
 
 title: Srijit Seal
 name: Srijit Seal
-position: Principal Scientist, Human Chemical Company and Visiting Researcher, Uppsala University
+position: Principal Scientist in Agentic AI, Human Chemical Company
 email: srijit.seal@uu.se
 description: >-
-  I am a researcher in chemoinformatics and computational biology, centered on using machine learning and Cell Painting to study small-molecule bioactivity, image-based profiling, and drug discovery.
+  I am a researcher in chemoinformatics and computational biology. I use machine learning, Cell Painting and AI agents to study small-molecule bioactivity, chemical safety and drug discovery.
   <br>
-  I am Principal Scientist at Human Chemical Company and Visiting Researcher at [Uppsala University](https://www.uu.se/en). Previously, I was Senior Scientist at [Merck US](https://www.merck.com/) and completed my postdoc at the [Broad Institute of MIT and Harvard](https://www.broadinstitute.org) where I was advised by
-  [Anne Carpenter](https://www.broadinstitute.org/bios/anne-e-carpenter) and [Shantanu Singh](https://www.broadinstitute.org/bios/shantanu-singh). 
+  I am Principal Scientist in Agentic AI at Human Chemical Company and a Visiting Scientist at the [Broad Institute](https://www.broadinstitute.org), [Uppsala University](https://www.uu.se/en), Babes-Bolyai University and the [University of Cambridge](https://www.cam.ac.uk/). Before that I was Senior Scientist in AI at [Merck](https://www.merck.com/), a postdoc with [Anne Carpenter](https://www.broadinstitute.org/bios/anne-e-carpenter) and [Shantanu Singh](https://www.broadinstitute.org/bios/shantanu-singh) at the Broad, and a PhD student with [Andreas Bender](https://www.ch.cam.ac.uk/person/ab454) at Cambridge.
   <br>
-  I obtained my PhD from the [University of Cambridge](https://www.cam.ac.uk/) where I was advised by
-  [Andreas Bender](https://www.ch.cam.ac.uk/person/ab454).
-  I also serve on the Board of Directors at the [American Society for Cellular and Computational Toxicology](https://www.ascctox.org/) and the Editorial Board of the [Journal of Cheminformatics](https://link.springer.com/journal/13321).
-  
+  I serve on the Board of Directors of the [American Society for Cellular and Computational Toxicology](https://www.ascctox.org/) and I am an Associate Editor of the [Journal of Cheminformatics](https://link.springer.com/journal/13321).
+
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://srijitseal.com" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: srijitseal
@@ -67,3 +64,16 @@ sass:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# Settings added for the Python site generator (build.py).
+# The line under the name on the home page.
+tagline: AI for drug discovery and cellular profiling
+# Publications shown under "Featured research" on the home page, in this order.
+# Each entry is an id from _data/publications.yml.
+featured_publications:
+  - nrdd_ai_discovery_review
+  - small_molecule_bioactivity
+  - ML_toxicity_pillars
+  - ai_agents_drug_discovery
+  - cell_painting_hepatocytes
+  - PKSmart

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% set d = cells.dataset %}
+{% block main %}
+<div class="page-head wrap">
+    <h1>Cell images</h1>
+    <p class="lead">Every cell picture on this site is a real microscope image from the Cell Painting Gallery. None of them is simulated or generated.</p>
+  </div>
+{% if game %}
+<section class="wrap game js-only" id="game" data-game aria-labelledby="t-game">
+  <div class="game-top"><h2 id="t-game">Guess the treatment</h2><p data-score aria-live="polite"></p></div>
+  <p class="ask" data-ask>One of these pictures shows cells that were given a compound. The other is the control, which had only the solvent. Which cells were treated?</p>
+  <div class="pair" data-pair></div>
+  <div class="answer" data-answer aria-live="polite"></div>
+</section>
+{% endif %}
+<section class="body">
+  <div class="wrap prose">
+    <h2>Source</h2>
+    <p>The images come from the dataset <code>{{ d.id }}</code> ({{ d.name }}) in the <a href="{{ d.gallery_url }}" rel="noopener">Cell Painting Gallery</a> on the Registry of Open Data on AWS. {{ d.description }}</p>
+    <p>The fields shown here are {{ d.cell_line }} cells from the {{ d.plate_map }}, imaged {{ d.treatment_hours }} hours after treatment on a {{ d.microscope }} with a {{ d.objective }} objective. One pixel is {{ d.pixel_size_um }} micrometres wide and each field is {{ d.field_size_px }} by {{ d.field_size_px }} pixels. The staining follows {{ d.protocol }}.</p>
+    <p>The data is released under <a href="{{ d.license_url }}" rel="noopener">{{ d.license }}</a>. The gallery asks that the following papers are cited.</p>
+    <ul>
+      {% for c in d.citations %}<li>{{ c.text }} <a href="https://doi.org/{{ c.doi }}" rel="noopener">doi:{{ c.doi }}</a></li>{% endfor %}
+    </ul>
+
+    <h2>Stains</h2>
+    <table class="data-table">
+      <thead><tr><th scope="col">Channel</th><th scope="col">Shows</th><th scope="col">Dye</th><th scope="col">Colour here</th></tr></thead>
+      <tbody>
+        {% for c in cells.channels %}
+        <tr><th scope="row">{{ c.label }}</th><td>{{ c.shows }}</td><td>{{ c.stain }}</td><td><span class="swatch" style="background: {{ c.color }}"></span> {{ c.color }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2 id="methods">How the pictures were prepared</h2>
+    <p>First, each channel is read from the original 16-bit file. Second, the black point is set just above the background level of that channel, and the white point is set at a high percentile, so that a few very bright cells do not darken the rest. Third, the channel is given the colour in the table above. Fourth, the five coloured channels are added, and the brightest parts are compressed smoothly so that they keep their colour.</p>
+    <p>The display range is set separately for every picture and every channel. Brightness therefore cannot be compared between pictures. Shape, texture and the number of cells can. No cells were added, removed or retouched.</p>
+
+    <h2 id="umap">The map of compounds</h2>
+    <p>The map on the front page shows the compounds of the JUMP Cell Painting dataset by their chemical structure, not by the look of the cells. The structures come from the <a href="https://github.com/jump-cellpainting/datasets" rel="noopener">public JUMP compound list</a>. Each one is described by a Morgan fingerprint (radius 2, 1,024 bits), and UMAP places compounds with similar fingerprints (Jaccard distance) close together in three dimensions. The few compounds that UMAP places far away are drawn closer in. The colour is the logP calculated with RDKit. One of the 115,796 compounds has no structure in the list, so it is not on the map.</p>
+
+    <h2>Fields</h2>
+  </div>
+  <div class="wrap">
+    <ul class="field-table">
+      {% for f in cells.fields %}
+      <li id="{{ f.id }}">
+        <img src="{{ asset(f.images.thumb) }}" width="{{ f.thumb }}" height="{{ f.thumb }}" loading="lazy" decoding="async"
+             alt="{{ d.cell_line }} cells, {% if f.role == 'Compound' %}treated with {{ f.compound }}{% else %}{{ f.compound }} control{% endif %}.">
+        <div>
+          <h3>{{ f.compound }}</h3>
+          <p>{% if f.role == 'Compound' %}Compound treatment. Annotated targets in the JUMP-Target-1 metadata: {{ f.targets | join(", ") }}.{% else %}Solvent control. The cells received DMSO and no compound.{% endif %}</p>
+          <p>Plate {{ f.plate }}, well {{ f.well }}, site {{ f.site }}.{% if f.pubchem_cid %} <a href="https://pubchem.ncbi.nlm.nih.gov/compound/{{ f.pubchem_cid }}" rel="noopener">PubChem {{ f.pubchem_cid }}</a>{% endif %}</p>
+          <details>
+            <summary>Source files and display range</summary>
+            <table class="data-table data-table-small">
+              <thead><tr><th scope="col">Channel</th><th scope="col">Object in the gallery bucket</th><th scope="col">MD5</th><th scope="col">Display range</th></tr></thead>
+              <tbody>
+                {% for c in cells.channels %}
+                <tr><th scope="row">{{ c.label }}</th><td><a href="{{ d.bucket_url }}{{ f.sources[c.id].key }}" rel="noopener">{{ f.sources[c.id].key.split('/')[-1] }}</a></td><td><code>{{ f.sources[c.id].md5 }}</code></td><td>{{ f.display_range[c.id][0] }} to {{ f.display_range[c.id][1] }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            <p class="figure-note">Folder in the bucket: <code>{{ f.sources[cells.channels[0].id].key.rsplit('/', 1)[0] }}/</code></p>
+          </details>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}{% if game %}<script type="application/json" id="game-data">{{ game | tojson_script }}</script>
+<script src="{{ asset('static/js/game.js') }}" defer></script>{% endif %}{% endblock %}

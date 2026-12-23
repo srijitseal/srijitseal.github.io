@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m with context %}
+{% macro fold(title) %}<details class="fold"><summary>{{ title }}</summary><div class="fold-in">{{ caller() }}</div></details>{% endmacro %}
+{% block main %}
+<div class="sub wide">
+  <header><h1 data-ui="name">CV</h1><p class="lead"><a href="{{ site.profile.cv_url }}" rel="noopener">Read the full CV as a document</a></p></header>
+{% set v = site.service %}
+  <section class="path" data-path aria-labelledby="t-path">
+    <h2 id="t-path">My path so far</h2>
+    <p class="key"><span class="k-paper">Papers</span><span class="k-talk">Talks</span><span class="k-award">Grants and awards</span></p>
+    <ol>
+      <li class="rail" aria-hidden="true"><i></i></li>
+      {% for y in timeline %}
+      <li class="year">
+        <span class="num">{{ y.year }}</span>
+        <div>
+          {% for s in y.steps %}<h3>{{ s.place }}</h3><p>{{ s.what }}</p>{% endfor %}
+          {% set all = y.marks.paper + y.marks.talk + y.marks.award %}
+          {% if all %}<details>
+            <summary><span class="dots" aria-hidden="true">{% for kind in ["paper", "talk", "award"] %}{% for t in y.marks[kind] %}<b class="k-{{ kind }}" data-t="{{ t }}"></b>{% endfor %}{% endfor %}</span>
+              <span class="sum" data-sum>{% set parts = [] %}{% for kind in ["paper", "talk", "award"] if y.marks[kind] %}{% set n = y.marks[kind] | length %}{% set _ = parts.append(n ~ " " ~ kind ~ ("s" if n > 1 else "")) %}{% endfor %}{{ parts | join(", ") }}</span></summary>
+            {% for kind, label in [("paper", "Papers"), ("talk", "Talks"), ("award", "Grants and awards")] if y.marks[kind] %}<h4>{{ label }}</h4><ul class="plain">{% for t in y.marks[kind] %}<li>{{ t }}</li>{% endfor %}</ul>{% endfor %}
+          </details>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  <div>
+    <h2>Experience</h2>
+    <ul class="items">{% for j in site.employment %}{{ m.row(j.dates, j.company, j.description ~ (", " ~ j.location if j.location else "")) }}{% endfor %}</ul>
+    <h2>Education and training</h2>
+    <ul class="items">{% for e in site.education %}{{ m.row(e.dates, e.name, e.description | safe) }}{% endfor %}</ul>
+    <h2>Grants</h2>
+    <ul class="items">{% for x in v.grants %}{{ m.row(x.year, x.title, x.detail ~ ", " ~ x.amount) }}{% endfor %}</ul>
+    {% call fold("Awards") %}<ul class="items">{% for x in v.awards %}{{ m.row(x.year, x.title, x.amount or "") }}{% endfor %}</ul>{% endcall %}
+    {% call fold("Editorial work and peer review") %}<ul class="items">{% for x in v.editorial %}{{ m.row(x.dates, x.role, x.venue ~ (", " ~ x.publisher if x.publisher else "")) }}{% endfor %}{% for x in v.guest_editing %}{{ m.row("Guest editor", x.venue ~ ", " ~ x.publisher, x.topic) }}{% endfor %}</ul><p>{{ v.reviewing.note }}</p>{% endcall %}
+    {% call fold("Boards and societies") %}<ul class="items">{% for x in v.boards %}{{ m.row(x.dates, x.role, x.venue) }}{% endfor %}</ul><p>{{ v.societies }}</p>{% endcall %}
+    {% for t in site.teaching %}{% call fold(t.title) %}<ul class="items">{% for x in t["items"] %}<li class="item"><span class="when">{{ x.dates or x.name }}</span><div>{% if x.dates %}<p class="what">{{ x.name }}</p>{% endif %}{% for b in x.bullets %}<p>{% if b.subject %}<strong>{{ b.subject }}</strong>, {% endif %}{{ b.text }}</p>{% endfor %}</div></li>{% endfor %}</ul>{% endcall %}{% endfor %}
+  </div>
+</div>
+{% endblock %}

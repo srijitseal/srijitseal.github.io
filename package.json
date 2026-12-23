@@ -1,0 +1,11 @@
+{
+  "name": "srijitseal-site-ui",
+  "private": true,
+  "type": "module",
+  "description": "React components for the home page. The result, static/js/ui.js, is committed, so build.py does not need Node.",
+  "scripts": {
+    "build": "esbuild ui/main.tsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=static/js/ui.js --legal-comments=eof"
+  },
+  "dependencies": { "motion": "^15.0.3", "react": "^19.3.1", "react-dom": "^19.3.1" },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}

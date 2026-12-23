@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block head %}
+<script>
+// Short links, kept from the previous site. A path listed here is sent on.
+(function () {
+  var paths = {{ site.redirects | tojson_script }};
+  var name = location.pathname.replace(/^\/+|\/+$/g, "");
+  if (Object.prototype.hasOwnProperty.call(paths, name)) location.replace(paths[name]);
+})();
+</script>
+{% endblock %}
+{% block main %}
+<div class="page-head wrap">
+    <h1>This page does not exist</h1>
+    <p class="lead">The address may have changed. The links below cover most of the site.</p>
+    <ul class="links">
+      <li><a href="{{ href('') }}">Home</a></li>
+      <li><a href="{{ href('') }}#publications">Publications</a></li>
+      <li><a href="{{ href('') }}#talks">Talks</a></li>
+      <li><a href="{{ href('tools') }}">Tools</a></li>
+    </ul>
+  </div>
+{% endblock %}

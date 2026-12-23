@@ -1,0 +1,9 @@
+# The steps shown on the timeline of the CV page, oldest first. Papers, talks and
+# awards are placed on their year by themselves. Add a line for a new step.
+- {year: 2016, place: Delhi, what: "BSc in Chemistry at St. Stephen's College"}
+- {year: 2018, place: Nomi and Berlin, what: "Visiting scholar at the Japan Advanced Institute of Science and Technology, then at Freie Universität Berlin"}
+- {year: 2019, place: "Cambridge, UK", what: "MPhil in Chemistry at the University of Cambridge"}
+- {year: 2020, place: "Cambridge, UK", what: "PhD in Chemistry with Andreas Bender"}
+- {year: 2023, place: "Cambridge, Massachusetts", what: "Postdoc at the Broad Institute with Anne Carpenter and Shantanu Singh"}
+- {year: 2025, place: Philadelphia, what: "Senior Scientist in AI at Merck"}
+- {year: 2026, place: Human Chemical Company, what: "Principal Scientist in Agentic AI"}

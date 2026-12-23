@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m with context %}
+{% macro fold(title) %}<details class="fold"><summary>{{ title }}</summary><div class="fold-in">{{ caller() }}</div></details>{% endmacro %}
+{% block main %}
+<div class="sub wide">
+  <header><h1 data-ui="name">Media kit</h1><p class="lead">For conference organizers. The text can be copied as it is.</p></header>
+{% set kit = site.profile.media_kit %}
+  <div class="kit">
+    <div class="kit-photo">{{ m.img(site.profile.portrait, site.profile.portrait_alt, "300px") }}<p><a href="{{ root }}{{ site.profile.portrait }}" download>Download the portrait</a></p></div>
+    <div>
+      <h2>Short bio <button type="button" class="js-only" data-copy="{{ kit.short_bio }}">Copy</button></h2><p>{{ kit.short_bio }}</p>
+      <h2>One paragraph introduction <button type="button" class="js-only" data-copy="{{ kit.summary }}">Copy</button></h2><p>{{ kit.summary }}</p>
+      <h2>Suggested talk</h2><p><strong>{{ kit.suggested_talk.title }}</strong><br>{{ kit.suggested_talk.description }}</p>
+    </div>
+    <div>
+      <h2>Speaking topics</h2><ul class="plain">{% for t in kit.speaking_topics %}<li>{{ t }}</li>{% endfor %}</ul>
+      <h2>Affiliations</h2><ul class="plain">{% for a in site.profile.affiliations %}<li>{{ a }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

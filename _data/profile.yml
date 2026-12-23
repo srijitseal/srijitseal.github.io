@@ -1,0 +1,51 @@
+# Profile details shown on the home page, the media kit and the page footer.
+role: Principal Scientist in Agentic AI at Human Chemical Company.
+location: Cambridge, MA and Cambridge, UK
+credentials: [FCPS, AFHEA, AMRSC, PhD, MPhil]
+email_display: "srijit [dot] seal [at] uu [dot] se"
+interests:
+  - AI for Science
+  - Cell Painting
+  - Bioactivity Modeling
+  - Cheminformatics
+  - Drug Discovery
+portrait: images/portrait.jpg
+portrait_alt: A portrait of Srijit Seal
+cv_url: https://docs.google.com/document/d/e/2PACX-1vS7Iq7mcvPcIWXAFD2nKtHC6ZFMMkOAHUWeYIsdAABvkDMUD-K4NQvUib0o4xc5gAT9qCiO1Q_a7Cqu/pub
+meeting_url: https://srijitseal.com/calendly
+uppsala_url: https://www.uu.se/en/contact-and-organisation/staff?query=N26-791
+
+affiliations:
+  - Principal Scientist in Agentic AI, Human Chemical Company
+  - Visiting Scientist, Center for the Development of Therapeutics, Broad Institute of MIT and Harvard
+  - Visiting Scientist, Uppsala University
+  - Visiting Scientist, Babes-Bolyai University
+  - Visiting Scientist, University of Cambridge
+
+# Media kit (/media-kit/ and the home page). Written in the third person so organizers can copy it.
+media_kit:
+  summary: >-
+    Srijit Seal, PhD, is Principal Scientist in Agentic AI at Human Chemical Company and a Visiting Scientist at the
+    Broad Institute of MIT and Harvard, Uppsala University, Babes-Bolyai University and the University of Cambridge.
+    He works on AI agents, machine learning, cheminformatics and Cell Painting for drug discovery and chemical safety.
+  short_bio: >-
+    Srijit Seal develops machine learning and cheminformatics approaches for small-molecule bioactivity,
+    cellular morphology profiling, and computational toxicology, and studies how AI agents can support decisions in
+    drug discovery. He was previously Senior Scientist in AI at Merck and a postdoc with Anne Carpenter at the Broad
+    Institute, and he completed his PhD in Chemistry with Andreas Bender at the University of Cambridge. He serves on
+    the Board of Directors of the American Society for Cellular and Computational Toxicology and the Scientific
+    Advisory Board of the International Foundation for Ethical Research, and is an Associate Editor of the Journal of
+    Cheminformatics. His review of machine learning for toxicity prediction won the 2026 best paper award of the
+    Society of Toxicology's Regulatory and Safety Evaluation Specialty Section, and he has won two NIH Complement
+    challenges.
+  speaking_topics:
+    - AI agents in drug discovery and toxicology
+    - Machine learning for toxicity prediction and what makes it work in practice
+    - Model validation and generalization to new chemistry
+    - Cell Painting and morphology-based profiling
+    - QSAR, cheminformatics and bioactivity prediction
+    - AI with new approach methodologies
+  suggested_talk:
+    title: "AI, Models, and Agents in Drug Discovery: What It Is, Where We Stand, and the Path Forward"
+    description: >-
+      Given at the ASCCT 15th Annual Meeting in October 2026.

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirecting</title>
+<meta name="robots" content="noindex">
+<script>
+(function () {
+  var paths = {{ site.redirects | tojson_script }};
+  var name = location.pathname.replace(/^\/+|\/+$/g, "");
+  location.replace(Object.prototype.hasOwnProperty.call(paths, name) ? paths[name] : "{{ site.url }}/");
+})();
+</script>
+</head>
+<body>
+<p>Redirecting. If nothing happens, go to <a href="{{ site.url }}/">{{ site.url }}</a>.</p>
+</body>
+</html>

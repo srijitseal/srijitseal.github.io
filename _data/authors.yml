@@ -839,3 +839,47 @@ nair_vinay:
 jogalekar_ashutosh:
   first_name: "Ashutosh S."
   last_name: "Jogalekar"
+
+chandrasekaran:
+  first_name: Srinivas
+  middle_name: Niranj
+  last_name: Chandrasekaran
+  website:
+
+jump_consortium:
+  first_name: and the JUMP-Cell Painting
+  last_name: Consortium
+  website: https://jump-cellpainting.broadinstitute.org/
+
+curean:
+  first_name: Victor
+  last_name: Curean
+  website:
+
+brown_steven:
+  first_name: Steven
+  middle_name: D.
+  last_name: Brown
+  website:
+
+berindan_neagoe:
+  first_name: Ioana
+  last_name: Berindan-Neagoe
+  website:
+
+szalay:
+  first_name: Kristof
+  middle_name: Z.
+  last_name: Szalay
+  website:
+
+veres:
+  first_name: Daniel
+  middle_name: V.
+  last_name: Veres
+  website:
+
+coauthors:
+  first_name: and
+  last_name: co-authors
+  website:

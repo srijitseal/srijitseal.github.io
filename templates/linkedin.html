@@ -1,0 +1,80 @@
+{# The LinkedIn Scholar page: the menu of the site, then the block with the markup and the style of the previous site. #}
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset('static/css/linkedin.css') }}">{% endblock %}
+{% block main %}
+{% set archive = site.linkedin %}
+<div class="scholar">
+  <header class="archive-header">
+    <nav aria-label="LinkedIn Scholar">
+      <details class="site-menu">
+        <summary aria-label="Site navigation" title="Site navigation"><i class="fas fa-bars" aria-hidden="true"></i></summary>
+        <div><a href="{{ href('') }}">Home</a><a href="{{ href('') }}#publications">Publications</a><a href="{{ href('') }}#talks">Talks</a><a href="{{ href('tools') }}">Tools</a><a href="{{ href('AIDDCourse') }}">Course</a><a href="{{ href('cheminformaticsmeeting') }}">Meetings</a><a href="{{ href('news/') }}">News</a><a href="{{ href('digital_cv') }}">CV</a><a href="{{ href('media-kit/') }}">Media kit</a><a href="{{ archive.profile_url }}" target="_blank" rel="noopener">LinkedIn profile</a></div>
+      </details>
+      <a class="wordmark" href="{{ href('linkedin/') }}">LinkedIn <span>Scholar</span></a>
+      <a class="home-link" href="{{ href('') }}">My website</a>
+    </nav>
+  </header>
+  <div class="page-width archive-layout">
+    <section class="profile" aria-labelledby="profile-name">
+      <img src="{{ root }}images/portrait.jpg" alt="Srijit Seal" width="128" height="128" loading="lazy">
+      <div class="profile-copy">
+        <h1 class="scholar-name" id="profile-name">{{ site.name }}</h1>
+        <p class="affiliation">Principal Scientist, Human Chemical Company<br>Visiting Scientist, Uppsala University</p>
+        <p class="profile-links"><a href="{{ href('') }}">Homepage</a> <a href="{{ archive.profile_url }}" target="_blank" rel="noopener">LinkedIn profile</a></p>
+        <p class="interests"><a href="?topic=Research#posts">Drug discovery</a> <a href="?topic=AI#posts">Artificial intelligence</a> <a href="?topic=Scientific%20practice#posts">Scientific practice</a></p>
+      </div>
+      <a class="follow-link" href="{{ archive.profile_url }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> Follow</a>
+    </section>
+    <aside class="activity" aria-label="LinkedIn activity snapshot">
+      {% set all = archive.indices.all %}{% set recent = archive.indices.recent %}
+      <section class="year-snapshot" aria-labelledby="activity-all">
+        <h2 id="activity-all" class="scholar-h section-heading">Post impact</h2>
+        <table class="indices-table">
+          <caption class="sr-only">Reaction-based indices for archived LinkedIn posts, not academic citation indices.</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Metric</span></th><th scope="col">All</th><th scope="col">Since {{ archive.indices.recent_year }}</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reactions</th><td>{{ all.reactions | thousands }}</td><td>{{ recent.reactions | thousands }}</td></tr>
+            <tr><th scope="row"><abbr title="The largest h for which at least h archived posts each have h or more reactions">h-index</abbr></th><td>{{ all.h_index }}</td><td>{{ recent.h_index }}</td></tr>
+            <tr><th scope="row"><abbr title="Number of archived posts with at least 10 reactions each">i10-index</abbr></th><td>{{ all.i10_index }}</td><td>{{ recent.i10_index }}</td></tr>
+          </tbody>
+        </table>
+        <p class="index-scope">Based on all {{ all.posts }} posts with verified reaction counts, not academic citations.</p>
+      </section>
+      <section class="source-notes" aria-labelledby="data-title">
+        <h2 class="scholar-h" id="data-title">About the numbers</h2>
+        <p>The reaction h-index is the largest h where h archived posts each have at least h reactions. The i10-index counts archived posts with at least 10 reactions.</p>
+        <p>Reactions include likes and other reactions.</p>
+        <p>Original posts with more than 50 reactions. Indices cover all verified archived posts. Reaction counts are lifetime snapshots.</p>
+        <p>Last checked <time datetime="{{ archive.snapshot_date }}">{{ archive.snapshot_label }}</time> (UTC).</p>
+      </section>
+    </aside>
+    <section class="posts-section" id="posts" aria-labelledby="posts-title">
+      <h2 id="posts-title" class="scholar-h sr-only">Selected posts</h2>
+      <form class="filters" id="post-filters" role="search" hidden>
+        <div class="search-field"><label for="post-search" class="sr-only">Search posts</label><i class="fas fa-search" aria-hidden="true"></i><input id="post-search" name="q" type="search" placeholder="Search posts" autocomplete="off"></div>
+        <label class="select-field"><span class="sr-only">Topic</span><select name="topic" id="post-topic"><option value="">All topics</option>{% for t in archive.topics %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select></label>
+      </form>
+      <table class="post-table">
+        <caption class="sr-only">Original LinkedIn posts with more than 50 reactions, with lifetime reactions and publication year.</caption>
+        <thead><tr>
+          <th scope="col" class="title-column">Title</th>
+          <th scope="col" class="reactions-column" aria-sort="descending"><button type="button" data-sort="reactions" disabled>Reactions <i class="fas fa-sort-down" aria-hidden="true"></i></button></th>
+          <th scope="col" class="date-column" aria-sort="none"><button type="button" data-sort="date" disabled>Year <i class="fas fa-sort" aria-hidden="true"></i></button></th>
+        </tr></thead>
+        <tbody id="post-rows">
+          {% for post in archive.posts %}
+          <tr data-post-id="{{ post.id }}" data-topic="{{ post.topic }}" data-date="{{ post.published_at }}" data-reactions="{{ post.reactions }}">
+            <td class="post-description"><a class="post-title" href="{{ post.url }}" target="_blank" rel="noopener">{{ post.title }}</a>{% if post.summary %}<p>{{ post.summary }}</p>{% endif %}<span class="post-topic">{{ site.name }}, {{ post.topic }}</span></td>
+            <td class="post-number" data-label="Reactions"><span title="Lifetime reactions recorded {{ post.reactions_observed_at }} (UTC)">{{ post.reactions | thousands }}</span></td>
+            <td class="post-date" data-label="Year"><time datetime="{{ post.published_at }}" title="Published {{ post.published_label }}">{{ post.year }}</time></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div id="empty-results" class="empty-results" hidden><p>No posts match your search.</p><button type="button" id="reset-filters">Clear filters</button></div>
+    </section>
+  </div>
+  <footer class="page-width archive-footer"><a href="{{ href('') }}">Srijit Seal</a><p>Inspired by <a href="https://wenhaochai.com/pages/x-scholar.html" target="_blank" rel="noopener">X Scholar</a>. An independent personal archive, not affiliated with Google or LinkedIn.</p></footer>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('static/js/linkedin.js') }}" defer></script>{% endblock %}

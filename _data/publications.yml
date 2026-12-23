@@ -1,3 +1,46 @@
+- id: ai_agents_manuscript
+  title: "AI Agents in Drug Discovery and Development"
+  venue: "Manuscript under peer review, 2027"
+  tags:
+    - ai-ml
+    - drug-discovery
+    - reviews
+  authors:
+    - srijit
+    - coauthors
+
+- id: jump_cell_painting
+  title: "JUMP Cell Painting chemical dataset: morphological map of 115,796 compounds in human cells"
+  venue: "bioRxiv, 2026"
+  biorxiv: 10.1101/2023.03.23.534023
+  project_page: "https://jump-cellpainting.broadinstitute.org/"
+  awards:
+    - "Joint first author"
+  tags:
+    - cell-painting
+    - drug-discovery
+  authors:
+    - chandrasekaran
+    - srijit
+    - jump_consortium
+
+- id: scfm_perturbation
+  title: "Single-cell foundation models in perturbation prediction: progress, pitfalls and moving forward"
+  venue: Digital Discovery, 2026
+  OAlink: "https://doi.org/10.1039/d6dd00209a"
+  tags:
+    - ai-ml
+    - reviews
+  authors:
+    - curean
+    - brown_steven
+    - mahale
+    - berindan_neagoe
+    - srijit
+    - szalay
+    - veres
+    - bender
+
 - id: model_validation_protocols
   title: "Model Validation Protocols for Machine Learning in Small Molecule Drug Discovery"
   venue: bioRxiv, 2026
@@ -91,7 +134,9 @@
 
 - id: repuragent
   title: "Human-supervised Agentic AI for Hypothesis Generation and Experimental Assistance in Drug Repurposing"
-  venue: bioRxiv, 2026
+  venue: "Accepted at npj Digital Medicine, 2026"
+  awards:
+    - "Also at two NeurIPS 2026 workshops, Agentic AI for Biological Discovery and ML4Molecules"
   biorxiv: 10.64898/2026.04.20.719538
   image: agentic_ai_repurposing.png
   image_source: "https://github.com/pharmbio/repuragent-web/blob/main/images/agent_architecture.png"
@@ -198,7 +243,7 @@
 
 - id: medchem_map_dl
   title: "The medicinal chemist's map to deep learning: Concepts, applications, and case studies"
-  venue: Reference Module in Chemistry, Molecular Sciences and Chemical Engineering, Elsevier, 2025
+  venue: Comprehensive Medicinal Chemistry, Elsevier, 2026
   image: medchem_deep_learning_illustration.png
   image_alt: "Conceptual illustration connecting molecules to deep learning and medicinal chemistry applications."
   image_credit: "AI-generated illustration for this website; not a figure or result from the publication."
@@ -347,6 +392,9 @@
 - id: ML_toxicity_pillars
   title: "Machine Learning for Toxicity Prediction Using Chemical Structures: Pillars for Success in the Real World"
   venue: Chemical Research in Toxicology, 2025
+  awards:
+    - "ACS Editors' Choice"
+    - "SOT Regulatory and Safety Evaluation Specialty Section Best Paper Award 2026"
   OAlink: https://pubs.acs.org/doi/10.1021/acs.chemrestox.5c00033
   image: giant.png
   tags:
@@ -553,6 +601,8 @@
 - id: drug_toxicity_prediction
   title: Using Chemical and Biological data to Predict Drug Toxicity
   venue: SLAS Discovery, 2023
+  awards:
+    - "2024 SLAS Authors' Choice Award"
   OAlink: https://www.sciencedirect.com/science/article/pii/S2472555222137147
   image: drug_toxicity_prediction.jpg
   tags:

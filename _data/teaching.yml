@@ -1,29 +1,60 @@
-# Mentor
-- id: Mentor
-  title: Research Supervisor and Mentor
-  venue: Broad Institute of MIT and Harvard
-  items:
-    - name: Graduate Students
-      bullets:
-        - subject: Gang Liu, 2024
-          text: Learning representations from -omics data
-          # dates: Spring 2024
-    - name: Undergraduate Students
-      bullets:
-        - subject: Adit Shah, 2024
-          text: Benchmarking Cell Painting
-          # dates: Winter 2022 - Present
-        - subject: Nathan Chortek, 2023
-          text: Differentiable Rendering
-          # dates: Spring 2024
+# Mentoring and teaching, from the CV at https://srijitseal.com/CV.
 
-# Teaching
+- id: mentoring
+  title: Students mentored
+  items:
+    - name: "2026"
+      bullets:
+        - subject: Anastasiia Tsymbal
+          text: PhD, Chemistry, University of Pennsylvania (dissertation committee)
+        - subject: Akshat Shirish Zalte
+          text: PhD, Chemical Engineering, Massachusetts Institute of Technology
+    - name: "2025"
+      bullets:
+        - subject: Lucas Attia
+          text: PhD, Chemical Engineering, Massachusetts Institute of Technology
+        - subject: Ricardo Scheufen Tieghi
+          text: BS, University of North Carolina at Chapel Hill
+        - subject: Dinh Long Huynh
+          text: PhD candidate, Uppsala University
+    - name: "2024"
+      bullets:
+        - subject: Adit Shah
+          text: BS, Electrical Engineering, UC Berkeley
+        - subject: Anna Kwon
+          text: BS, Computer Science and Molecular Biology, MIT
+        - subject: Udit Surya Saha
+          text: PhD, Chemistry, University of Cambridge
+        - subject: Violeta Stojalnikova
+          text: PhD, Chemistry, University of Oxford
+        - subject: William T. Dee
+          text: UKRI AI Drug Discovery, Queen Mary University of London
+        - subject: Gang Liu
+          text: Learning representations from omics data
+    - name: "2023"
+      bullets:
+        - subject: David Figueiredo Vidal
+          text: PhD, Leiden University
+        - subject: Manas Mahale
+          text: BPharm, Bombay College of Pharmacy
+    - name: "2020"
+      bullets:
+        - subject: Dea Gogishvili
+          text: PhD, VU Amsterdam
+        - subject: Adeline Rossetti-Morot
+          text: Engineering, Polytech Nice Sophia
+        - subject: Luis Vollmers
+          text: PhD, TU Munich
+
 - id: cambridge-ta
-  title: Undergraduate Teaching
+  title: Undergraduate teaching
   venue: University of Cambridge
   items:
-    - name: "First Year Courses: Chemistry"
+    - name: "Chemistry, Part IA"
       bullets:
-        - text: Organized and led weekly supervision
-        - text: Over 20+ students
-      dates: "2020-2023"
+        - text: Supervisor for undergraduate courses, with weekly supervisions
+      dates: "2019 to 2023"
+    - name: "Chemistry, Part I laboratory courses"
+      bullets:
+        - text: Demonstrator for laboratory courses
+      dates: "2019 to 2021"

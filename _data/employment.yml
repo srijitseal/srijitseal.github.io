@@ -1,35 +1,71 @@
-- company: Merck
-  description: Senior Scientist
-  dates: "Jan 2025 - March 2026"
-  location: Philadelphia, PA, US
+# Roles, from the CV at https://srijitseal.com/CV.
 
-- company: Broad Institute of MIT and Harvard
-  description: Visiting Scholar
-  dates: "Sept 2023 - Dec 2024"
+- company: Human Chemical Company
+  description: Principal Scientist in Agentic AI
+  dates: "2026 to now"
+  location: US
+
+- company: Center for the Development of Therapeutics, Broad Institute of MIT and Harvard
+  description: Visiting Scientist
+  dates: "2026 to now"
   location: Cambridge, MA, US
 
+- company: Babes-Bolyai University
+  description: Visiting Scientist
+  dates: "2026 to now"
+  location: Romania
+
+- company: Uppsala University
+  description: Visiting Scientist
+  dates: "2026 to now"
+  location: Sweden
+
+- company: University of Cambridge
+  description: Visiting Scientist
+  dates: "2024 to now"
+  location: Cambridge, UK
+
+- company: Merck
+  description: Senior Scientist in AI, Computational Investigative Toxicology
+  dates: "Jan 2025 to March 2026"
+  location: Philadelphia, PA, US
+
+- company: Imaging Platform, Broad Institute of MIT and Harvard
+  description: Visiting Scientist
+  dates: "2024 to 2026"
+  location: Cambridge, MA, US
+
+- company: VirtuousAI
+  description: AI/ML consultant
+  dates: "2024"
+  location: US
+
+- company: SyzOnc
+  description: Cheminformatics consultant
+  dates: "2024"
+  location: US
+
 - company: AbsoluteAI (Ignota Labs)
-  description: Chemoinformatics consultant
-  dates: "Oct 2022 - July 2023"
+  description: Cheminformatics consultant
+  dates: "Oct 2022 to July 2023"
   location: London, UK
 
-- company: PangeAI (PangeaBotanica)
-  description: Chemoinformatics consultant
-  dates: "Dec 2022 - May 2023"
+- company: PangeAI (Pangea Botanica)
+  description: Cheminformatics consultant
+  dates: "Dec 2022 to May 2023"
   location: London, UK
 
 - company: University of Cambridge
-  description: Supervisor and Demonstrator for Undergraduate Courses
-  dates: "Oct 2019 - Sept 2023"
+  description: Supervisor and demonstrator for undergraduate courses
+  dates: "Oct 2019 to Sept 2023"
   location: Cambridge, UK
 
-- company: Freie University Berlin
-  description: Visiting Research Scholar
-  dates: "Dec 2018 - Feb 2019"
+- company: Freie Universität Berlin
+  description: Visiting research scholar
+  dates: "Dec 2018 to Feb 2019"
   location: Berlin, Germany
 
 - company: Japan Advanced Institute of Science and Technology
-  description: Visiting Scholar
-  dates: "May 2018 - Aug 2018"
+  description: Visiting scholar
+  dates: "May 2018 to Aug 2018"
   location: Nomi, Japan
-

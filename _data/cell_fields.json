@@ -1,0 +1,325 @@
+{
+  "dataset": {
+    "id": "cpg0000-jump-pilot",
+    "name": "CPJUMP1",
+    "gallery": "Cell Painting Gallery",
+    "bucket_url": "https://cellpainting-gallery.s3.amazonaws.com/",
+    "images_prefix": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/",
+    "file_pattern": "{measurement}/Images/r{row:02d}c{col:02d}f{site:02d}p01-ch{channel}sk1fk1fl1.tiff",
+    "batch": "2020_11_04_CPJUMP1",
+    "cell_line": "U2OS",
+    "treatment_hours": 48,
+    "plate_map": "JUMP-Target-1 compound plate",
+    "microscope": "PerkinElmer Opera Phenix",
+    "objective": "20x water immersion, NA 1.0",
+    "pixel_size_um": 0.598,
+    "field_size_px": 1080,
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "gallery_url": "https://registry.opendata.aws/cellpainting-gallery/",
+    "citations": [
+      {
+        "text": "Chandrasekaran SN, et al. Three million images and morphological profiles of cells treated with matched chemical and genetic perturbations. Nature Methods (2024).",
+        "doi": "10.1038/s41592-024-02241-6"
+      },
+      {
+        "text": "Weisbart E, et al. Cell Painting Gallery: an open resource for image-based profiling. Nature Methods (2024).",
+        "doi": "10.1038/s41592-024-02399-z"
+      }
+    ],
+    "description": "More than 300 compounds and 160 genes (CRISPR knockout and overexpression) profiled in A549 and U2OS cells at two timepoints.",
+    "protocol": "Cell Painting v2.5"
+  },
+  "channels": [
+    {
+      "id": "dna",
+      "label": "DNA",
+      "file_channel": 5,
+      "stain": "Hoechst 33342",
+      "shows": "Nuclei",
+      "color": "#3A6BFF",
+      "black_sigma": 3,
+      "white_percentile": 99.9,
+      "gamma": 0.85,
+      "gain": 1.0
+    },
+    {
+      "id": "er",
+      "label": "ER",
+      "file_channel": 4,
+      "stain": "Concanavalin A, Alexa Fluor 488",
+      "shows": "Endoplasmic reticulum",
+      "color": "#19E68C",
+      "black_sigma": 3,
+      "white_percentile": 99.8,
+      "gamma": 1.3,
+      "gain": 0.9
+    },
+    {
+      "id": "rna",
+      "label": "RNA",
+      "file_channel": 3,
+      "stain": "SYTO 14",
+      "shows": "Nucleoli and cytoplasmic RNA",
+      "color": "#19C8FF",
+      "black_sigma": 3,
+      "white_percentile": 99.8,
+      "gamma": 1.4,
+      "gain": 0.8
+    },
+    {
+      "id": "agp",
+      "label": "AGP",
+      "file_channel": 2,
+      "stain": "Phalloidin and wheat germ agglutinin",
+      "shows": "Actin, Golgi and plasma membrane",
+      "color": "#FF9A1F",
+      "black_sigma": 3,
+      "white_percentile": 99.8,
+      "gamma": 0.75,
+      "gain": 1.15
+    },
+    {
+      "id": "mito",
+      "label": "Mito",
+      "file_channel": 1,
+      "stain": "MitoTracker Deep Red",
+      "shows": "Mitochondria",
+      "color": "#FF2E63",
+      "black_sigma": 5,
+      "white_percentile": 99.5,
+      "gamma": 0.9,
+      "gain": 1.0
+    }
+  ],
+  "render": {
+    "strength": 0.9,
+    "shoulder": 1.4,
+    "size": 1080,
+    "thumb": 540,
+    "quality": 88
+  },
+  "fields": [
+    {
+      "id": "dmso",
+      "compound": "DMSO",
+      "role": "Solvent control",
+      "broad_sample": "",
+      "pubchem_cid": "679",
+      "targets": [],
+      "plate": "BR00117013",
+      "measurement": "BR00117013__2020-11-08T16_38_19-Measurement1",
+      "well": "D14",
+      "row": 4,
+      "col": 14,
+      "site": 5,
+      "md5": {
+        "dna": "e113e1d16696884af33647964df9e238",
+        "er": "13510afa7b4dcc996891a67385294e12",
+        "rna": "fe296eb4949681054f417f840f3c4a30",
+        "agp": "0eb54a6ab1fd83697b132644c254e969",
+        "mito": "3e803154049b7c498ae26f83603cc079"
+      }
+    },
+    {
+      "id": "amg900",
+      "compound": "AMG900",
+      "role": "Compound",
+      "broad_sample": "BRD-K21728777-001-02-3",
+      "pubchem_cid": "24856041",
+      "targets": [
+        "AURKA",
+        "AURKB",
+        "AURKC"
+      ],
+      "plate": "BR00117013",
+      "measurement": "BR00117013__2020-11-08T16_38_19-Measurement1",
+      "well": "N09",
+      "row": 14,
+      "col": 9,
+      "site": 5,
+      "md5": {
+        "dna": "fbae7bbfb9148e74593d18c0422c2462",
+        "er": "61220d4db50857fcf83674c75dc9589e",
+        "rna": "e0a93a416a3017aa1986b022f6f1a078",
+        "agp": "9562fa76d4cd6eb96af0a413045f5190",
+        "mito": "a21ad43021bc3e234ec718c5d2ffde7e"
+      }
+    },
+    {
+      "id": "fk-866",
+      "compound": "FK-866",
+      "role": "Compound",
+      "broad_sample": "BRD-K58550667-001-08-7",
+      "pubchem_cid": "6914657",
+      "targets": [
+        "NAMPT"
+      ],
+      "plate": "BR00117012",
+      "measurement": "BR00117012__2020-11-08T14_58_34-Measurement1",
+      "well": "D08",
+      "row": 4,
+      "col": 8,
+      "site": 5,
+      "md5": {
+        "dna": "d7d7923a80bf84fc2cfc06c68742524e",
+        "er": "79f2da57dcf0492fcdcea5655ba9bcd9",
+        "rna": "1b842ed79c378a3f9564a1b65ceaad47",
+        "agp": "787ccbe2c9d6d5ecc3d926dad0fe4051",
+        "mito": "d94b1d2cb9eb91e84f4538fb170ce52b"
+      }
+    },
+    {
+      "id": "ly2109761",
+      "compound": "LY2109761",
+      "role": "Compound",
+      "broad_sample": "BRD-K47557313-001-02-7",
+      "pubchem_cid": "11655119",
+      "targets": [
+        "TGFBR1",
+        "TGFBR2"
+      ],
+      "plate": "BR00117011",
+      "measurement": "BR00117011__2020-11-08T19_57_47-Measurement1",
+      "well": "M02",
+      "row": 13,
+      "col": 2,
+      "site": 5,
+      "md5": {
+        "dna": "a16ea018902ccf444c3d559fc81c7415",
+        "er": "d7f8c9699fbf5acb0b274a85643127ed",
+        "rna": "7172b595c878a8856be6d80eb91a4b8e",
+        "agp": "64e08f2bba1613ef1884e826dd689c27",
+        "mito": "92737924be62e043c052f3dce57e1346"
+      }
+    },
+    {
+      "id": "nvs-pak1-1",
+      "compound": "NVS-PAK1-1",
+      "role": "Compound",
+      "broad_sample": "BRD-K28132190-001-02-0",
+      "pubchem_cid": "122187564",
+      "targets": [
+        "PAK1"
+      ],
+      "plate": "BR00117012",
+      "measurement": "BR00117012__2020-11-08T14_58_34-Measurement1",
+      "well": "N14",
+      "row": 14,
+      "col": 14,
+      "site": 5,
+      "md5": {
+        "dna": "cb4c4df8982a2a95a88e5392356324e3",
+        "er": "41d28c5e164bf0afec90f06b09867a53",
+        "rna": "42c023b5e686d051a65b1ce5bba47046",
+        "agp": "3350fd1d45a6761c4159a76b2e432887",
+        "mito": "e5b67c25575dcb76494b390fa2261467"
+      }
+    },
+    {
+      "id": "tc-s-7004",
+      "compound": "TC-S-7004",
+      "role": "Compound",
+      "broad_sample": "BRD-K89517477-001-01-4",
+      "pubchem_cid": "57523919",
+      "targets": [
+        "DYRK1A",
+        "DYRK1B"
+      ],
+      "plate": "BR00117013",
+      "measurement": "BR00117013__2020-11-08T16_38_19-Measurement1",
+      "well": "G21",
+      "row": 7,
+      "col": 21,
+      "site": 5,
+      "md5": {
+        "dna": "daf080359721a254f96dabf955f7aa93",
+        "er": "6abda6c8393db14dbfc665b7e60778df",
+        "rna": "3f9a0ab61d712640e33e61c7b9d41bd6",
+        "agp": "54264cd64f67b7dcce637aa2a69cf062",
+        "mito": "3388dfe0292c57305e0ec136de6bfe38"
+      }
+    },
+    {
+      "id": "aloxistatin",
+      "compound": "aloxistatin",
+      "role": "Compound",
+      "broad_sample": "BRD-K91188791-001-17-5",
+      "pubchem_cid": "65663",
+      "targets": [
+        "CTSG"
+      ],
+      "plate": "BR00117011",
+      "measurement": "BR00117011__2020-11-08T19_57_47-Measurement1",
+      "well": "E18",
+      "row": 5,
+      "col": 18,
+      "site": 5,
+      "md5": {
+        "dna": "5af179e6fdefb78dcf8068388afd0a9d",
+        "er": "1c7fea8c356922dd11b8858b1ef8243c",
+        "rna": "520379ac96f7bc3a8fed3522b9932885",
+        "agp": "27ab90e43804a1e35dceb420285c4c78",
+        "mito": "448bb5447676ae206994634c8fcf1ad2"
+      }
+    },
+    {
+      "id": "dexamethasone",
+      "compound": "dexamethasone",
+      "role": "Compound",
+      "broad_sample": "BRD-K38775274-001-22-1",
+      "pubchem_cid": "5743",
+      "targets": [
+        "ANXA1",
+        "NOS2",
+        "NR0B1",
+        "NR3C1",
+        "NR3C2"
+      ],
+      "plate": "BR00117012",
+      "measurement": "BR00117012__2020-11-08T14_58_34-Measurement1",
+      "well": "A21",
+      "row": 1,
+      "col": 21,
+      "site": 5,
+      "md5": {
+        "dna": "7315c1342c147bb635882c79c4d2cc94",
+        "er": "578a075143d813c1b6cb108efbc83ff9",
+        "rna": "ed0ca6d5a4e01779cbba72e73aa81210",
+        "agp": "06d82c39fc0bc6cd4db6db8900d2c94b",
+        "mito": "ca9029380c3b9cd4e3cd7a4897ae4569"
+      }
+    },
+    {
+      "id": "quinidine",
+      "compound": "quinidine",
+      "role": "Compound",
+      "broad_sample": "BRD-K59632282-052-03-1",
+      "pubchem_cid": "441074",
+      "targets": [
+        "KCNA5",
+        "KCNA7",
+        "KCNH1",
+        "KCNH2",
+        "KCNH5",
+        "KCNK1",
+        "KCNK6",
+        "SCN5A",
+        "SLC29A4"
+      ],
+      "plate": "BR00117013",
+      "measurement": "BR00117013__2020-11-08T16_38_19-Measurement1",
+      "well": "F10",
+      "row": 6,
+      "col": 10,
+      "site": 5,
+      "md5": {
+        "dna": "99e9731e396146a9f1e69662d49ee943",
+        "er": "fa3287cae1005a597e527f704db0963b",
+        "rna": "7c08f88c0822d6ea4be76bc38bdc5577",
+        "agp": "166711c52aca3048b287b4c175d3feb3",
+        "mito": "e2e2dc9c0ca61e88608464924097efeb"
+      }
+    }
+  ]
+}

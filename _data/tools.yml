@@ -1,0 +1,22 @@
+# The tools shown in the Tools section. "paper" is an id from _data/publications.yml.
+tools:
+  - name: PKSmart
+    logo: logos/pksmart.png
+    description: An open-source model that predicts the intravenous pharmacokinetics of small molecules from their chemical structure.
+    url: https://broad.io/PKSmart
+    paper: PKSmart
+  - name: BioMorph
+    logo: logos/biomorph.svg
+    description: Features that link Cell Painting profiles to cell health measurements, which makes image-based profiles easier to interpret.
+    url: https://broad.io/BioMorph
+    paper: pixels_to_phenotypes
+  - name: DILI Predictor
+    logo: logos/dili.png
+    description: A model that predicts drug-induced liver injury from chemical structure, using predicted in vivo and in vitro data.
+    url: https://broad.io/dilipredictor
+    paper: liver_injury_early_detection
+  - name: DICT Rank Predictor
+    logo: logos/dict.png
+    description: Public classifiers for the FDA Drug-Induced Cardiotoxicity Rank (DICTrank).
+    url: https://broad.io/DICTrank_Predictor
+    paper: DICTrank

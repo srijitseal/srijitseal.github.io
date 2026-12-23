@@ -1,0 +1,38 @@
+{# Shared pieces. Import with: {% import "partials/macros.html" as m with context %} #}
+
+{% macro authors(pub) %}
+{% for a in pub.authors %}{% if a.is_me %}<strong>{{ a.name }}</strong>{% elif a.website %}<a href="{{ a.website }}" rel="noopener">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if not loop.last %}{% if loop.nextitem.name.startswith('and ') %} {% else %}, {% endif %}{% endif %}{% endfor %}
+{% endmacro %}
+
+{% macro img(path, alt, sizes="100vw", cls="", lazy=true) %}
+{% set t = thumbs.get(path) %}
+<img {% if cls %}class="{{ cls }}" {% endif %}{% if t %}src="{{ root }}{{ t.sizes[-1].path }}" srcset="{% for s in t.sizes %}{{ root }}{{ s.path }} {{ s.width }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}" width="{{ t.width }}" height="{{ t.height }}"{% else %}src="{{ root }}{{ path }}"{% endif %} alt="{{ alt }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">
+{% endmacro %}
+
+{# The figure that appears beside the pointer. Illustrations that need a credit line are left out. #}
+{% macro fig(pub) %}{% set t = thumbs.get("images/" ~ (pub.image or "")) %}{% if t and not pub.image_credit %} data-fig="{{ root }}{{ t.sizes[0].path }}"{% endif %}{% endmacro %}
+
+{% macro pub_row(pub) %}
+<li class="item pub" id="{{ pub.id }}" data-year="{{ pub.year or '' }}" data-tags="{{ pub.tags | join(' ') }}" data-search="{{ pub.search }}"{{ fig(pub) }}>
+  <span class="when">{{ pub.year or '' }}</span>
+  <div>
+    <p class="what">{% if pub.url %}<a href="{{ pub.url }}" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</p>
+    {% if pub.authors | length > 6 %}<details class="people"><summary>{% if pub.by_me %}<strong>{{ pub.first_author }}</strong>{% else %}{{ pub.first_author }}{% endif %} and {{ (pub.authors | length) - 1 }} others</summary>{{ authors(pub) }}</details>{% else %}<p class="people">{{ authors(pub) }}</p>{% endif %}
+    <p>{{ pub.venue }}{% if pub.metrics and pub.metrics.display != '0' %}. Cited by {{ pub.metrics.display }}{% endif %}{% if pub.awards %}. <span class="award">{{ pub.awards | join('. ') }}</span>{% endif %}<span class="pub-links">{% for l in pub.links if l.url != pub.url %}<a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}<button type="button" class="js-only" data-copy="{{ pub.citation }}">Copy citation</button></span></p>
+  </div>
+</li>
+{% endmacro %}
+
+{% macro talk_row(talk) %}
+<li class="item talk" data-end="{{ talk.end_date }}" data-explicit="{{ talk.explicit_status }}">
+  <span class="when">{{ talk.date }}</span>
+  <div>
+    <p class="what">{{ talk.title }} <span class="tag-new" data-status-label>{% if talk.status == 'upcoming' %}Upcoming{% endif %}</span></p>
+    <p>{% if talk.url %}<a href="{{ talk.url }}" rel="noopener">{{ talk.venue }}</a>{% else %}{{ talk.venue }}{% endif %}{% if talk.location %}, {{ talk.location }}{% endif %}{% if talk.affiliation and 'Chair' in talk.affiliation %}. {{ talk.affiliation.split(',')[0] }}{% endif %}</p>
+  </div>
+</li>
+{% endmacro %}
+
+{% macro row(when, what, detail="", url="") %}
+<li class="item"><span class="when">{{ when }}</span><div><p class="what">{% if url %}<a href="{{ url }}" rel="noopener">{{ what }}</a>{% else %}{{ what }}{% endif %}</p>{% if detail %}<p>{{ detail }}</p>{% endif %}</div></li>
+{% endmacro %}

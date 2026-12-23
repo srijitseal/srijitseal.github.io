@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m with context %}
+{% macro fold(title) %}<details class="fold"><summary>{{ title }}</summary><div class="fold-in">{{ caller() }}</div></details>{% endmacro %}
+{% block main %}
+<div class="sub wide">
+  <header><h1 data-ui="name">News</h1><p class="lead">What is new in my work, and where it has been written about.</p></header>
+
+  <div>
+    <ul class="items">{% for item in site.news %}<li class="item" id="{{ item.year }}-{{ '%02d' | format(item.month) }}-{{ item.order }}"><span class="when">{{ item.date }}</span><div class="news-text">{{ item.html }}</div></li>{% endfor %}</ul>
+    <h2>In the press</h2>
+    <ul class="items">{% for p in site.press %}{{ m.row(p.outlet, p.title, "", p.url) }}{% endfor %}</ul>
+  </div>
+</div>
+{% endblock %}

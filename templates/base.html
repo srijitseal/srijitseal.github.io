@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set page_description = page.description or site.bio_plain %}
+<title>{% if page.title %}{{ page.title }} | {{ site.name }}{% else %}{{ site.name }} | {{ site.tagline }}{% endif %}</title>
+<meta name="description" content="{{ page_description | truncate(300, false, '') }}">
+{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="{{ canonical }}">
+<meta name="author" content="{{ site.name }}">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{% if page.title %}{{ page.title }} | {% endif %}{{ site.name }}">
+<meta property="og:description" content="{{ page_description | truncate(200, false, '') }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.url }}/static/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="{{ site.name }} news" href="{{ root }}feed.xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('static/fonts/archivo-latin.woff2') }}">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+@font-face { font-family: "Archivo"; src: url("{{ asset('static/fonts/archivo-latin.woff2') }}") format("woff2"); font-weight: 400 800; font-stretch: 100% 125%; font-style: normal; font-display: swap; }
+</style>
+<link rel="stylesheet" href="{{ asset('static/css/site.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body class="page-{{ page.id }}" data-page="{{ page.id }}" data-root="{{ root }}">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wide">
+    <nav aria-label="Main" data-ui="nav">
+      <a data-id="top" class="brand" href="{% if page.id == 'home' %}#top{% else %}{{ href('') }}{% endif %}">Home</a>
+      {% set here = '' if page.id == 'home' else href('') %}
+      {% for id, label in [('highlights', 'Highlights'), ('publications', 'Publications'), ('talks', 'Talks')] %}<a data-id="{{ id }}" href="{{ here }}#{{ id }}">{{ label }}</a>
+      {% endfor %}
+      {% for id, label, address in [('tools', 'Tools', 'tools'), ('course', 'Course', 'AIDDCourse'), ('meetings', 'Meetings', 'cheminformaticsmeeting'), ('linkedin', 'LinkedIn', 'linkedin/'), ('news', 'News', 'news/'), ('cv', 'CV', 'digital_cv'), ('media-kit', 'Media kit', 'media-kit/')] %}<a data-id="{{ id }}" href="{{ href(address) }}"{% if page.id == id %} aria-current="true"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <button type="button" class="find js-only" data-find aria-label="Search the site"><span>Search</span><kbd></kbd></button>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer wide">
+  <p>© {{ site.year }} {{ site.name }}</p>
+  {% if cells %}<p><a href="{{ href('cells/') }}">Cell images and game</a></p>{% endif %}
+</footer>
+<dialog class="palette" id="palette" aria-label="Search the site">
+  <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-label="Search papers, talks, posts and pages" placeholder="Search papers, talks, posts and pages" autocomplete="off" spellcheck="false">
+  <ul id="palette-list" role="listbox"></ul>
+</dialog>
+<script src="{{ asset('static/js/site.js') }}" defer></script>
+<script src="{{ asset('static/js/ui.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+{% if site.config.google_analytics %}
+<script>
+window.addEventListener("load", function () {
+  var id = "{{ site.config.google_analytics }}";
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", id);
+});
+</script>
+{% endif %}
+</body>
+</html>

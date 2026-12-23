@@ -1,0 +1,85 @@
+# Conference posters and talk series, from the CV at https://srijitseal.com/CV.
+# Shown on the talks page under the list of invited talks.
+
+posters:
+  - title: "Validating AI Agents Using the FDA Expanded Decision Tree Classifier for Chronic Oral Hazard Ranking of Chlorobenzene Derivatives"
+    venue: EUROTOX 2026
+    date: September 2026
+    location: Vienna, Austria
+  - title: "Multi-Agent Artificial Intelligence Enables Rapid Medical Device Biocompatibility Assessment"
+    venue: North American Biocompatibility Summit
+    date: September 2026
+    location: Minneapolis, MN, US
+  - title: "A Strategy for Comparing In Vitro Omics Technologies to Existing Rat In Vivo Data"
+    venue: Summer Immersion on Innovative Approaches in Science Meeting
+    date: May 2024
+    location: Washington, DC, US
+    award: PCRM ASCCT Award
+  - title: "Insights into Cardiotoxicity: The First Public Classifiers for FDA DICTrank"
+    venue: SOT 63rd Annual Meeting
+    date: March 2024
+    location: Salt Lake City, UT, US
+    award: Top 10 CTSS, Andersen/Clewell Award RASS and BMSS
+  - title: "Integrating Cell Morphology with Gene Expression and Chemical Structure to Aid Mitochondrial Toxicity Detection"
+    venue: SOT 63rd Annual Meeting
+    date: March 2024
+    location: Salt Lake City, UT, US
+    award: ASIO Best Paper Award
+  - title: "A Strategy for Comparing In Vitro Omics Technologies to Existing Rat In Vivo Data"
+    venue: SLAS 2024 Conference and Exhibition
+    date: February 2024
+    location: Boston, MA, US
+    award: Tony B Award
+  - title: "From Pixels to Phenotypes: Interpreting Cell Painting in Biomorph Space"
+    venue: Society of Biomolecular Imaging and Informatics SBI2 9th Annual Conference
+    date: September 2023
+    location: Boston, MA, US
+    award: RSC Travel Award
+  - title: "PKSmart: A Public Tool to Predict In Vivo Pharmacokinetics of Small Molecules"
+    venue: SOT 62nd Annual Meeting
+    date: March 2023
+    location: Nashville, TN, US
+    award: Top 10 Risk Assessment Award
+  - title: "Advancing the Representation and Biological Interpretation of Cell Painting Readouts for Toxicity Prediction"
+    venue: SOT 62nd Annual Meeting
+    date: March 2023
+    location: Nashville, TN, US
+  - title: "Biological Interpretation of Cell Painting Features for Mitochondrial Toxicity Prediction"
+    venue: 30th Conference on Intelligent Systems for Molecular Biology (ISMB)
+    date: July 2022
+    location: Madison, WI, US
+  - title: "Human PK Prediction Using Animal PK Parameters and Physicochemical Properties"
+    venue: 12th International Conference on Chemical Structures
+    date: June 2022
+    location: Noordwijkerhout, The Netherlands
+  - title: "Biological Interpretation of Cell Painting and Gene Expression Features for Mitochondrial Toxicity Prediction"
+    venue: SLAS Europe 2022 Conference and Exhibition
+    date: May 2022
+    location: Dublin, Ireland
+    award: Winner
+  - title: "Biological Interpretation of Cell Painting and Gene Expression Features for Mitochondrial Toxicity Prediction"
+    venue: VIB Applied Bioinformatics in Life Sciences, fourth edition
+    date: March 2022
+    location: Leuven, Belgium
+  - title: "Representing Cell Morphology Using Graph Representations"
+    venue: 4th RSC-BMCS and RSC-CICAG Artificial Intelligence in Chemistry Symposium
+    date: September 2021
+    location: UK
+  - title: "Cell Morphology and Gene Ontology Improve Mitochondrial Toxicity Prediction"
+    venue: EUROTOX
+    date: September 2021
+  - title: "Cell Morphology Information Improves the Applicability Domain of Predictive Bioactivity and Toxicity Models Compared to Structural Fingerprints"
+    venue: British Toxicology Society Virtual Congress
+    date: April 2021
+    location: Online
+
+series:
+  - title: Academic talks in India
+    dates: 2022 to 2023
+    places:
+      - Indian Institute of Science, Bengaluru
+      - Indian Institute of Technology Kharagpur
+      - Indian Institute of Technology (Indian School of Mines) Dhanbad
+      - Jadavpur University
+      - Institute of Bioinformatics and Applied Biotechnology
+      - Bose Institute

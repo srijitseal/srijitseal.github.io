@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m with context %}
+{% macro fold(title) %}<details class="fold"><summary>{{ title }}</summary><div class="fold-in">{{ caller() }}</div></details>{% endmacro %}
+{% block main %}
+<div class="sub wide">
+  <header><h1 data-ui="name">Tools</h1><p class="lead">Open tools from my research.</p></header>
+  <ul class="cards">
+    {% for tool in site.tools.tools %}{% set paper = site.publications_by_id.get(tool.paper) %}
+    <li><a class="card" href="{{ tool.url }}" rel="noopener">{{ m.img(tool.logo, "", "420px") }}<strong>{{ tool.name }}</strong><span>{{ tool.description }}</span></a>{% if paper %}<a class="paper" href="{{ paper.url }}" rel="noopener">Read the paper</a>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

@@ -1,8 +1,9 @@
-.bundle/
-.DS_Store
-.jekyll-cache/
-.sass-cache/
-__pycache__/
+# Built site. GitHub Actions builds it on every push.
 _site/
-vendor/bundle/
-Gemfile.lock
+# Original 16-bit microscope files, downloaded by scripts/fetch_cell_images.py.
+.cache/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+node_modules/
