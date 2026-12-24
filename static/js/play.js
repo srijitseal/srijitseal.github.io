@@ -1,5 +1,5 @@
 /* The interactive highlights on the home page: painting the cells, the UMAP of compounds,
-   the map of talks and the strand of co-authors. Each is drawn only while it is on screen,
+   the map of talks and the graph of co-authors. Each is drawn only while it is on screen,
    and stands still when the visitor asks for less motion. */
 (function () {
   "use strict";
@@ -245,81 +245,92 @@
   })();
 
   /* ------------------------------------------------------------ co-authors
-     A DNA strand. Each dot is a person and each rung joins two of them. The strand runs from the
-     people I wrote with first to the newest. A larger dot means more papers together. */
+     A graph in three dimensions. Large balls are papers, small ones are people, and a line joins
+     each paper to its authors. It turns by itself, stops under the pointer, and can be dragged. */
   (function () {
-    var note = document.querySelector("[data-net-note]"), tags = [], hover = -1, set = null, spin = 0, speed = 1, dragged = 0, again = false, touch = false;
-    var INK = ["#2f5be0", "#0b8f5a", "#0d86ad", "#c9690a", "#d91d50"], TURN = 2.5;
-    var idle = window.matchMedia("(hover: none)").matches ? "Tap a dot to see who it is, and again for our latest paper." : "Point at a dot to see who it is. Drag to turn the strand.";
-    var people = DATA.people.map(function (name) { return { name: name, papers: [] }; });
-    DATA.papers.slice().reverse().sort(function (a, b) { return a.year - b.year; }).forEach(function (p, order) {
-      if (p.people.length && tags.indexOf(p.tag) < 0) tags.push(p.tag);
-      p.people.forEach(function (k) { if (!people[k].papers.length) people[k].first = order; people[k].papers.push(p); });
-    });
-    people.sort(function (a, b) { return a.first - b.first; });
-    people.forEach(function (o) {
-      var count = {}, best = o.papers[0].tag; o.papers.forEach(function (p) { count[p.tag] = (count[p.tag] || 0) + 1; if (count[p.tag] > count[best]) best = p.tag; });
-      o.ink = INK[tags.indexOf(best) % 5]; o.r = 1.7 + Math.sqrt(o.papers.length) * 1.15;
-    });
-    var pairs = Math.ceil(people.length / 2);
-    function together(i) { var on = {}; people.forEach(function (o, n) { if (o.papers.some(function (p) { return people[i].papers.indexOf(p) >= 0; })) on[n] = 1; }); return on; }
-    // Where strand 0 or 1 is at rung u. The narrow tile on a phone has the strand in two rows.
-    function at(s, u, strand, t) {
-      var rows = s.w < 520 ? 2 : 1, each = pairs / rows, row = clamp(Math.floor(u / each), 0, rows - 1), f = (u - row * each) / (each - 1);
-      var top = s.w < 520 ? 118 : 84, room = (s.h - top - 62) / rows, tall = Math.min(room / 2 - 16, 136), turns = s.w < 520 ? 1.75 : 2.6;
-      var turn = f * turns * 6.2832 + spin + strand * TURN;
-      return { x: 26 + f * (s.w - 52), y: top + room * (row + 0.5) + Math.cos(turn) * tall + (STILL ? 0 : Math.sin(f * 5 + t * 0.7) * 11), z: Math.sin(turn), up: Math.cos(turn) < 0, row: row };
+    var papers = DATA.papers.filter(function (p) { return p.people.length; }), people = DATA.people, note = document.querySelector("[data-net-note]"), nodes = [], links = [], tags = [], balls = {};
+    var hover = -1, set = null, turn = 0.5, tilt = 0.24, push = 0, speed = 1, dragged = 0, again = false, touch = false, grow = STILL ? 1 : 0;
+    papers.forEach(function (p) { if (tags.indexOf(p.tag) < 0) tags.push(p.tag); });
+    var INK = ["#2f5be0", "#0b8f5a", "#0d86ad", "#e07a12", "#d91d50"], DARK = "#33475a", FLAT = 0.58;
+    var idle = window.matchMedia("(hover: none)").matches ? "Tap a ball to see who or what it is." : "Point at a ball to see who or what it is. Drag to turn the graph.";
+    function layout() {
+      // Papers pull their authors close and all balls push each other apart. The start is fixed, so the shape is the same every time.
+      var P = papers.length, i, j, on = function (n, of, r) { var h = 1 - 2 * (n + 0.5) / of, q = Math.sqrt(1 - h * h), a = n * 2.39996; return [Math.cos(a) * q * r, h * r * FLAT, Math.sin(a) * q * r]; };
+      papers.forEach(function (p, n) { var q = on(n, P, 90); nodes.push({ paper: p, ink: INK[tags.indexOf(p.tag) % 5], x: q[0], y: q[1], z: q[2], n: 0 }); });
+      people.forEach(function (name) { nodes.push({ person: name, ink: DARK, x: 0, y: 0, z: 0, n: 0 }); });
+      papers.forEach(function (p, n) { p.people.forEach(function (k) { var o = nodes[P + k]; links.push([n, P + k]); o.x += nodes[n].x; o.y += nodes[n].y; o.z += nodes[n].z; o.n++; }); });
+      nodes.forEach(function (o, n) { if (o.person) { var q = on((n * 37) % people.length, people.length, 24); o.x = o.x / o.n + q[0]; o.y = o.y / o.n + q[1]; o.z = o.z / o.n + q[2]; } o.vx = o.vy = o.vz = 0; });
+      for (var it = 0; it < 220; it++) {
+        var heat = 1 - it / 220;
+        for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
+          var a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z, d2 = dx * dx + dy * dy + dz * dz + 1; if (d2 > 14000) continue;
+          var f = (a.paper && b.paper ? 620 : 110) / d2 * heat; a.vx += dx * f; a.vy += dy * f; a.vz += dz * f; b.vx -= dx * f; b.vy -= dy * f; b.vz -= dz * f;
+        }
+        links.forEach(function (l) { var a = nodes[l[0]], b = nodes[l[1]], dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1, f = (d - 24) / d * 0.14 * heat / Math.sqrt(b.n); a.vx += dx * f * 0.4; a.vy += dy * f * 0.4; a.vz += dz * f * 0.4; b.vx -= dx * f; b.vy -= dy * f; b.vz -= dz * f; });
+        nodes.forEach(function (o) { o.vx -= o.x * 0.012 * heat; o.vy -= o.y * 0.03 * heat; o.vz -= o.z * 0.012 * heat; ["x", "y", "z"].forEach(function (k) { o[k] += clamp(o["v" + k], -8, 8); o["v" + k] *= 0.6; }); });
+      }
+      var wide = Math.max.apply(0, nodes.map(function (o) { return Math.hypot(o.x, o.z); })), high = Math.max.apply(0, nodes.map(function (o) { return Math.abs(o.y); }));
+      nodes.forEach(function (o) { o.x /= wide; o.z /= wide; o.y /= high; });
     }
+    // Each color is painted once as a lit ball and then stamped at every size.
+    function ball(ink) {
+      if (balls[ink]) return balls[ink];
+      var c = document.createElement("canvas"), x = c.getContext("2d"), v = rgb(ink), mix = function (to, k) { return "rgb(" + v.map(function (a) { return Math.round(a + (to - a) * k); }).join() + ")"; };
+      c.width = c.height = 96; var g = x.createRadialGradient(34, 30, 2, 48, 48, 47);
+      g.addColorStop(0, mix(255, 0.85)); g.addColorStop(0.22, mix(255, 0.38)); g.addColorStop(0.6, ink); g.addColorStop(1, mix(0, 0.42));
+      x.fillStyle = g; x.beginPath(); x.arc(48, 48, 47, 0, 7); x.fill(); return (balls[ink] = c);
+    }
+    function near(i) { var on = {}; on[i] = 1; links.forEach(function (l) { if (l[0] === i) on[l[1]] = 1; if (l[1] === i) on[l[0]] = 1; }); return on; }
     function choose(i, narrow) {
-      if (i === hover) return; hover = i; set = i < 0 ? null : together(i);
-      var o = people[i], n = o && o.papers.length, last = o && o.papers[n - 1];
-      note.textContent = !o ? idle : narrow ? o.name + ", " + n + (n === 1 ? " paper" : " papers together") + ". Tap again to see " + (n === 1 ? "it." : "the latest.") : o.name + ", " + n + (n === 1 ? " paper: " : " papers together, the latest: ") + last.title + ", " + last.year;
+      if (i === hover) return; hover = i; set = i < 0 ? null : near(i); var o = nodes[i];
+      note.textContent = !o ? idle : o.paper ? (narrow && o.paper.title.length > 70 ? o.paper.title.slice(0, 66).replace(/\s+\S*$/, "") + "..." : o.paper.title) + ", " + o.paper.year : o.person + ", " + o.n + (o.n === 1 ? " paper" : " papers") + " together";
     }
     stage("net", {
-      size: function () {},
+      size: function () { if (!nodes.length) layout(); },
       start: function () { note.textContent = idle; },
       move: function (s, event) {
-        touch = event.pointerType === "touch";
-        if (event.type === "pointerdown") dragged = 0;
-        if (event.buttons && !touch) { var dx = s.px - s.lx; dragged += Math.abs(dx); if (dragged > 4) { spin -= dx * 0.012; s.canvas.style.cursor = "grabbing"; return; } }
-        var best = touch ? 24 : 13, found = -1;
-        people.forEach(function (o, i) { if (o.x === undefined) return; var d = Math.hypot(o.x - s.px, o.y - s.py) - o.z * 1.5; if (d < best) { best = d; found = i; } });
+        touch = event.pointerType === "touch"; if (event.type === "pointerdown") dragged = 0;
+        if (event.buttons && !touch) { var dx = s.px - s.lx, dy = s.py - s.ly; dragged += Math.hypot(dx, dy); if (dragged > 4) { turn += dx * 0.008; push = clamp(dx * 0.3, -4, 4); tilt = clamp(tilt + dy * 0.006, -0.75, 0.75); choose(-1); s.canvas.style.cursor = "grabbing"; return; } }
+        var best = 1e9, found = -1;
+        nodes.forEach(function (o, i) { if (o.sx === undefined) return; var d = Math.hypot(o.sx - s.px, o.sy - s.py) - o.sr; if (d > (touch ? 14 : 5)) return; d = Math.max(d, 0) - o.k * 9; if (d < best) { best = d; found = i; } });
         if (event.type === "pointerdown") again = found === hover;
-        choose(found, s.w < 520); s.canvas.style.cursor = found >= 0 ? "pointer" : "grab";
+        choose(found, s.w < 520); s.canvas.style.cursor = found < 0 ? "grab" : nodes[found].paper ? "pointer" : "default";
       },
       leave: function () { choose(-1); },
-      // A click opens the latest paper we wrote together. A finger first shows the name, and a second tap opens the paper.
-      click: function () { if (hover < 0 || dragged > 4 || (touch && !again)) return; var list = people[hover].papers; document.dispatchEvent(new CustomEvent("paper", { detail: list[list.length - 1].id })); },
+      // A click opens the paper. A finger first shows the title, and a second tap opens the paper.
+      click: function () { if (hover < 0 || !nodes[hover].paper || dragged > 4 || (touch && !again)) return; document.dispatchEvent(new CustomEvent("paper", { detail: nodes[hover].paper.id })); },
       draw: function (s, t, dt) {
-        var x = s.ctx, parts = [], i, k;
-        speed += ((s.inside || hover >= 0 ? 0 : 1) - speed) * Math.min(1, dt * 5); if (!STILL) spin -= dt * 0.55 * speed;
-        x.setTransform(s.ratio, 0, 0, s.ratio, 0, 0); x.clearRect(0, 0, s.w, s.h); x.lineCap = "round";
-        for (i = 0; i < pairs; i++) for (k = 0; k < 2; k++) {
-          var o = people[i * 2 + k], q = at(s, i, k, t); if (!o) continue;
-          o.x = q.x; o.y = q.y; o.z = q.z; o.up = q.up; o.row = q.row;
-          parts.push({ z: q.z, dot: i * 2 + k });
-          if (i + 1 < pairs) { var e = at(s, i + 1, k, t); if (e.row === q.row) parts.push({ z: (q.z + e.z) / 2 - 0.02, a: q, b: e }); }
-        }
-        for (i = 0; i < pairs; i++) if (people[i * 2 + 1]) parts.push({ z: (people[i * 2].z + people[i * 2 + 1].z) / 2 - 0.05, rung: i });
-        parts.sort(function (a, b) { return a.z - b.z; }).forEach(function (p) {
-          var near = (p.z + 1) / 2;
-          if (p.dot !== undefined) {
-            var o = people[p.dot], on = !set || set[p.dot];
-            x.globalAlpha = on ? 0.45 + near * 0.55 : 0.12; x.fillStyle = o.ink; x.beginPath(); x.arc(o.x, o.y, o.r * (0.72 + near * 0.42) + (p.dot === hover ? 2.5 : 0), 0, 7); x.fill();
-            if (p.dot === hover) { x.globalAlpha = 1; x.strokeStyle = "#14202b"; x.lineWidth = 1.5; x.stroke(); }
-          } else if (p.rung !== undefined) {
-            var a = people[p.rung * 2], b = people[p.rung * 2 + 1], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; x.lineWidth = 1 + near * 0.8;
-            [a, b].forEach(function (o, n) { x.globalAlpha = !set || set[p.rung * 2 + n] ? 0.22 + near * 0.3 : 0.06; x.strokeStyle = o.ink; x.beginPath(); x.moveTo(o.x, o.y); x.lineTo(mx, my); x.stroke(); });
+        var x = s.ctx, top = s.w < 520 ? 104 : 74, cx = s.w / 2, cy = top + (s.h - top - 50) / 2, rx = s.w / 2 - 26, ry = (s.h - top - 50) / 2, far = 3.4;
+        speed += ((hover >= 0 || dragged > 4 && s.inside ? 0 : 1) - speed) * Math.min(1, dt * 4); push *= Math.pow(0.05, dt);
+        if (!STILL) turn += dt * (0.2 * speed + push * (speed > 0.05 ? 1 : 0)); grow = Math.min(1, grow + dt / 1.6);
+        var ca = Math.cos(turn), sa = Math.sin(turn), lean = tilt + (STILL ? 0 : Math.sin(t * 0.35) * 0.07 * speed), cb = Math.cos(lean), sb = Math.sin(lean), e = 1 - Math.pow(1 - grow, 4), unit = Math.min(s.w / 660, 1.15);
+        nodes.forEach(function (o) {
+          var X = (o.x * ca + o.z * sa) * e, Z = (o.z * ca - o.x * sa) * e, Y = o.y * FLAT * e, y = Y * cb - Z * sb, z = Z * cb + Y * sb, k = far / (far - z);
+          o.k = k; o.z3 = z; o.near = clamp((z + 1) / 2, 0, 1); o.sx = cx + X * k * rx * 0.86; o.sy = cy + y * k * ry / FLAT * 0.86;
+          o.sr = (o.paper ? 6.6 + Math.sqrt(o.paper.people.length) * 0.75 : 2 + Math.sqrt(o.n) * 1.15) * k * k * Math.max(0.72, unit);
+        });
+        x.setTransform(s.ratio, 0, 0, s.ratio, 0, 0); x.clearRect(0, 0, s.w, s.h);
+        // Soft shadows on the ground under the graph.
+        nodes.forEach(function (o) { x.globalAlpha = 0.05 * o.near; x.fillStyle = "#14202b"; x.beginPath(); x.ellipse(o.sx, cy + ry * 0.93 + o.z3 * sb * ry * 0.3 + o.z3 * ry * 0.1, o.sr * 1.5, o.sr * 0.45, 0, 0, 7); x.fill(); });
+        var parts = links.map(function (l) { return { z: (nodes[l[0]].z3 + nodes[l[1]].z3) / 2 - 0.03, l: l }; }).concat(nodes.map(function (o, i) { return { z: o.z3, i: i }; })).sort(function (a, b) { return a.z - b.z; });
+        parts.forEach(function (p) {
+          if (p.l) {
+            var a = nodes[p.l[0]], b = nodes[p.l[1]], on = set && (p.l[0] === hover || p.l[1] === hover), depth = clamp((p.z + 1) / 2, 0, 1);
+            x.globalAlpha = set ? (on ? 0.95 : 0.07) : 0.1 + depth * depth * 0.55; x.strokeStyle = a.ink; x.lineWidth = (on ? 1.4 : 0.5) + depth * 1.1;
+            x.beginPath(); x.moveTo(a.sx, a.sy); x.lineTo(b.sx, b.sy); x.stroke();
           } else {
-            x.globalAlpha = (set ? 0.5 : 1) * (0.16 + near * 0.4); x.strokeStyle = "#5b7083"; x.lineWidth = 1.4 + near * 2.4; x.beginPath(); x.moveTo(p.a.x, p.a.y); x.lineTo(p.b.x, p.b.y); x.stroke();
+            var o = nodes[p.i], r = o.sr * (p.i === hover ? 1.35 : 1);
+            // Whatever is far away fades into the background, as in mist.
+            x.globalAlpha = 1; x.fillStyle = "#f3f6f8"; if (o.paper) { x.beginPath(); x.arc(o.sx, o.sy, r + 1.2, 0, 7); x.fill(); }
+            x.globalAlpha = set && !set[p.i] ? 0.14 : 0.3 + 0.7 * Math.pow(o.near, 0.8); x.drawImage(ball(o.ink), o.sx - r, o.sy - r, r * 2, r * 2);
+            if (p.i === hover) { x.globalAlpha = 1; x.strokeStyle = o.ink; x.lineWidth = 1.5; x.beginPath(); x.arc(o.sx, o.sy, r + 4, 0, 7); x.stroke(); }
           }
         });
-        // Names of the people I have written with most, while they are at the front.
-        x.font = "550 11px Archivo, sans-serif"; x.textAlign = "center"; x.lineWidth = 3; x.strokeStyle = "#f3f6f8"; x.fillStyle = "#14202b";
-        var used = [];
-        people.map(function (o, i) { return i; }).filter(function (i) { return set ? i === hover : people[i].papers.length > 5; }).sort(function (a, b) { return people[b].papers.length - people[a].papers.length; }).forEach(function (i) {
-          var o = people[i], name = i === hover ? o.name : o.name.split(" ").pop(), half = x.measureText(name).width / 2 + 3, tx = clamp(o.x, half + 4, s.w - half - 4), ty = o.up ? o.y - o.r - 6 : o.y + o.r + 14;
-          var seen = i === hover ? 1 : clamp(o.z * 2.5, 0, 1); if (!seen || used.some(function (r) { return Math.abs(r[0] - tx) < r[1] + half && Math.abs(r[2] - ty) < 13; })) return;
+        x.font = "550 11px Archivo, sans-serif"; x.textAlign = "center"; x.lineWidth = 3; x.lineJoin = "round"; x.strokeStyle = "#f3f6f8"; x.fillStyle = "#14202b";
+        var used = [], few = set && Object.keys(set).length < 14;
+        nodes.map(function (o, i) { return i; }).filter(function (i) { return nodes[i].person && (set ? set[i] && (i === hover || few) : nodes[i].n > 5); }).sort(function (a, b) { return (b === hover) - (a === hover) || nodes[b].n - nodes[a].n; }).forEach(function (i) {
+          var o = nodes[i], name = i === hover ? o.person : o.person.split(" ").pop(), half = x.measureText(name).width / 2 + 3, tx = clamp(o.sx, half + 4, s.w - half - 4), ty = o.sy - o.sr - 5, seen = set ? 1 : clamp((o.near - 0.4) * 5, 0, 1) * e;
+          if (!seen || used.some(function (r) { return Math.abs(r[0] - tx) < r[1] + half && Math.abs(r[2] - ty) < 13; })) return;
           used.push([tx, half, ty]); x.globalAlpha = seen; x.strokeText(name, tx, ty); x.fillText(name, tx, ty);
         });
         x.globalAlpha = 1;
